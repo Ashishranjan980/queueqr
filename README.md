@@ -1,12 +1,12 @@
 # QueueQR — Care nearby. Skip the waiting room.
 
-A working, front-end-only prototype of the healthcare discovery and smart-queue platform described in `QueueQR_Healthcare_Marketplace_Expanded_Presentation.pptx`.
+QueueQR is a front-end-only prototype of a healthcare discovery and live-queue product for Bengaluru. Patients can switch areas, find a nearby hospital or medical shop, join a demo queue, track their token and book a simulated appointment slot. Clinic staff get a dashboard to call the next patient, pause the queue, add walk-ins and show a queue QR.
 
-The deck outlines a two-sided product: patients discover nearby clinics, join a live queue instead of waiting in a crowded room, and receive turn updates; clinics get a dashboard to run the queue. This prototype implements that core loop end to end.
+Built for the VTU **Innovation & Design Thinking Lab (1BIDTL158)** activity book. The product concept and field work focus on outpatient waiting in Bengaluru.
 
 ## Run it
 
-No build step or dependencies to install.
+No build step or dependencies.
 
 ```bash
 cd queueqr-prototype
@@ -15,73 +15,95 @@ python3 -m http.server 4173
 
 Open [http://localhost:4173](http://localhost:4173).
 
-> Use `localhost` rather than opening `index.html` directly. QR codes and cross-tab sync behave correctly over HTTP. The page loads Google Fonts from the network; everything else is local.
+> Use `localhost` rather than opening `index.html` directly. QR codes and cross-tab sync behave correctly over HTTP. Google Fonts load from the network; everything else is local.
+
+## Areas and facilities
+
+The location picker covers 11 options: **All Bengaluru, Indiranagar, Koramangala, HSR Layout, Jayanagar, Malleshwaram, Rajajinagar, RR Nagar, Whitefield, Electronic City and Yelahanka**. Indiranagar is the default.
+
+The catalogue contains **10 real hospitals/clinics** and **4 real pharmacies**:
+
+| Area | Hospital / clinic | Pharmacy |
+| --- | --- | --- |
+| Indiranagar | Manipal Clinic Indiranagar | Apollo Pharmacy Indiranagar |
+| Koramangala | St. John's Medical College Hospital | — |
+| HSR Layout | Narayana Multispeciality Hospital, HSR Layout | — |
+| Jayanagar | Sagar Hospitals, Jayanagar | MedPlus Jayanagar 4th T Block |
+| Malleshwaram | Manipal Hospital Malleshwaram | — |
+| Rajajinagar | Fortis Hospital, Rajajinagar | Apollo Pharmacy Rajajinagar |
+| RR Nagar | SPARSH Hospital, RR Nagar | Fortis Healthworld, RR Nagar |
+| Whitefield | Manipal Hospital Whitefield | — |
+| Electronic City | Manipal Hospital Electronic City | — |
+| Yelahanka | SPARSH Hospital, Yelahanka | — |
+
+Facility names, addresses, phone numbers, specialities, doctor names/qualifications and official source links were checked against public hospital and pharmacy listings. Each facility page links back to its public source and to Google Maps.
+
+### Public data vs simulated data
+
+| Public listing data | Simulated demo data |
+| --- | --- |
+| Facility names and addresses | Fees |
+| Phone numbers and official source links | Ratings and review counts |
+| Specialities and doctor names/qualifications | "Open now", next-slot times and availability |
+| Google Maps search/directions links | Queue tokens, positions, wait estimates and appointments |
+
+The interface labels these differences throughout: **Public listing** chips, a public-data disclaimer above results, a source note on each facility page, and **demo** labels on fees, slots and queue values. Nothing in this repository is a real booking or medical recommendation.
 
 ## What is implemented
 
 ### Patient side
 
-- **Marketplace home** — 8 clinics across Bengaluru, 8 specialties, search by clinic / specialty / doctor, specialty chips, "open now", "under ₹500", "short wait" filters, and sorting by recommended / rating / distance / fee.
-- **Clinic profiles** — doctors, qualifications, languages, services with fees, amenities, address, hours, live queue snapshot, and a sticky booking card.
-- **Two ways to book** — join the live queue and instantly get the next token, or reserve a fixed appointment slot. The booking preview shows estimated position and wait before confirming.
-- **Live queue page** — token, now-serving number, position in line, estimated wait, progress, visit timeline, clinic contact, QR code to reopen the page, reminder toggle, and cancellation.
-- **My visits** — every live token and appointment slot, with status and detail pages.
-- **Smart turn cues** — the queue page updates automatically when the clinic advances the queue, in the same tab or another tab.
+- **Area-aware discovery** — location picker in the header and hero; selected area first, plus facilities within roughly 6 km; All Bengaluru shows every listing.
+- **Search and filters** — search by facility, area, speciality or doctor; department tiles; open-now, under-₹500 and under-20-minute filters; sort by recommended, nearest, shortest wait, lowest fee or rating.
+- **Hospital and pharmacy listings** — real facility details, contact links, Google Maps directions, source links and clear public/demo labels.
+- **Clinic profiles** — departments, publicly listed doctors, services, simulated fees, address, hours, live demo queue snapshot and a booking card.
+- **Two booking modes** — join the demo live queue for the next token, or reserve a simulated appointment slot.
+- **Live queue page** — token, now-serving number, position, ETA, progress bar, visit timeline, directions, reminder toggle, share QR and cancellation.
+- **My visits** — every token and appointment stored in the browser.
 
 ### Clinic side
 
-Open **Clinic login** or go to `#/provider`.
+Open **Clinic dashboard** or go to `#/provider`.
 
-- Today's overview: tokens issued, patients waiting, average consultation time, and live queue state.
-- Now-serving card with **Call next**, **Call specific token**, and **Mark no-show**.
-- Pause / resume the queue — patients immediately see the paused state.
-- Full queue table with wait estimates and per-row call actions.
-- **Add walk-in** at the front desk and issue the next token.
-- **Queue QR panel** — a real scannable QR code and copyable link that opens the clinic's booking flow with the queue preselected.
-- Average consultation-time stepper and **Reset demo data**.
+- Today's overview: patients waiting, now serving, average consultation time and patients seen.
+- **Call next**, **call a specific token** and **mark no-show**.
+- Pause / resume the queue; patient tabs update immediately.
+- Full queue table with estimated waits.
+- **Add walk-in** and issue the next token.
+- **Queue QR** with a real scannable code and copyable patient link.
+- Average-consultation stepper and **Reset demo data**.
 
 ### Under the hood
 
 - Framework-free HTML, CSS and vanilla JavaScript.
-- `localStorage` persistence under `queueqr:v2`.
+- `localStorage` persistence under `queueqr:v3`.
 - Cross-tab live updates with `BroadcastChannel`, plus a `storage` event fallback.
-- Real QR generation using a vendored `qrcode.min.js`.
-- Client-side hash routing (`#/`, `#/clinic/:id`, `#/queue/:id`, `#/visits`, `#/provider`).
-- Seeded Nova Health Clinic queue (`N-24` now serving, `N-25`–`N-28` waiting) so the dashboard and demo states are populated from the first load.
+- Real QR generation with the vendored `qrcode.min.js`.
+- Client-side hash routing: `#/`, `#/clinic/:id`, `#/queue/:id`, `#/visits`, `#/provider`.
+- Seeded demo queue for Manipal Clinic Indiranagar (`MI-24` now serving, `MI-25`–`MI-28` waiting).
 
 ## Two-minute demo
 
-Open the app in two browser tabs side by side.
+Open the app in two tabs side by side.
 
-1. **Patient tab:** choose Nova Health Clinic, click **Join live queue**, and confirm. A token such as `N-29` is created and the live queue page opens.
-2. **Clinic tab:** open **Clinic login**. The new patient appears in the queue table.
-3. Click **Call next patient**. Switch to the patient tab: now-serving and the patient's position/ETA update without a reload.
-4. Click **Pause queue**. The patient sees the paused notice; resume it again.
-5. Back on the patient tab, open the QR code or copy the patient link — it opens the clinic page with the booking modal ready.
-6. Use **Add walk-in** on the dashboard to issue a front-desk token, or **Reset demo data** to return to the seeded state.
+1. **Patient tab:** keep **Indiranagar** selected and click **Join demo queue** on Manipal Clinic Indiranagar. A token such as `MI-29` is created.
+2. **Clinic tab:** open **Clinic dashboard**. The new patient appears in the queue table.
+3. Click **Call next patient**. Switch to the patient tab: now-serving, position and ETA update without a reload.
+4. Click **Pause queue**. The patient sees the paused notice; resume it.
+5. Open the **Queue QR** and copy the patient link — it opens the clinic page with the booking modal ready.
+6. Use **Add walk-in** to issue a front-desk token, or **Reset demo data** to return to the seeded state.
+7. Use the header area pill to switch to **Jayanagar**, **Rajajinagar**, **RR Nagar** or **All Bengaluru** and watch the hospital and pharmacy lists change.
 
 ## Prototype boundaries
 
-This is a local product demo, not a production medical system.
+This is a student prototype, not a production medical system.
 
-- No backend, authentication, payments, SMS, or real appointment inventory.
-- Data is stored only in the current browser profile.
+- No backend, authentication, payments, SMS or real appointment inventory.
+- All queue, fee, rating and availability values are simulated.
+- Bookings live only in the current browser profile.
 - QR links point at `http://localhost:4173`, so they work on the machine running the demo.
-- Clinic hours, doctors, fees, ratings, and queue data are seeded demo content.
+- Facility data is from public listings and can change; confirm directly with the facility.
 - Not for real medical bookings or clinical decisions.
-
-## Deck-to-prototype mapping
-
-| Deck concept | Prototype |
-| --- | --- |
-| Healthcare marketplace | Search, specialty discovery, filters, clinic and doctor profiles |
-| Smart queue / virtual waiting room | Live tokens, position, ETA, turn timeline, pause state |
-| Two-sided platform | Patient booking flow + provider queue dashboard |
-| QR check-in | Scannable clinic QR that opens the booking flow |
-| Patient convenience | Save/bookmark token, reminder toggle, My visits, cancellation |
-| Clinic operations | Call next, no-show, walk-in, average consult time, queue pause |
-| Database and API architecture | Replaced by browser storage and local state for this front-end prototype |
-| Trust and safety | Verified-clinic signals, transparent fees, demo/privacy notices |
 
 ## Files
 
@@ -89,9 +111,9 @@ This is a local product demo, not a production medical system.
 | --- | --- |
 | `index.html` | App shell, icon sprite, fonts, script imports |
 | `styles.css` | Design system, layouts, responsive rules |
-| `app.js` | Data, routing, state, views, booking, queue and dashboard logic |
+| `app.js` | Facility catalogue, routing, state, views, booking, queue and dashboard logic |
 | `vendor/qrcode.min.js` | Local QR generation library |
 
 ## Design
 
-The visual identity follows the deck: deep green (`#0d332b`), cream (`#faf7f0`), teal (`#33B7C9`), blue (`#2469B4`), coral, and gold, with Fraunces display type and Manrope for UI text. The layout is responsive from small phones through desktop.
+The visual identity follows the QueueQR project deck: deep green (`#0d332b`), cream (`#faf7f0`), teal (`#33B7C9`), blue (`#2469B4`), coral and gold, with Fraunces display type and Manrope for UI text. The layout is responsive from small phones through desktop.

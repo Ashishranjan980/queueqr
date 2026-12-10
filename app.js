@@ -43,199 +43,383 @@
     { name: 'Dermatology', icon: 'sparkles', color: '#CD9D4B', soft: '#FBF0D9', blurb: 'Skin, hair & nail concerns' },
     { name: 'Orthopaedics', icon: 'bone', color: '#2469B4', soft: '#E9F1FA', blurb: 'Bones, joints & mobility' },
     { name: 'Paediatrics', icon: 'baby', color: '#33B7C9', soft: '#E6F6F8', blurb: 'Care for children' },
-    { name: 'Diagnostics', icon: 'flask', color: '#7A5AA6', soft: '#F0EBF9', blurb: 'Lab tests, scans & check-ups' },
+    { name: 'Diagnostics', icon: 'flask', color: '#7A5AA6', soft: '#F0EBF9', blurb: 'Lab tests, scans & imaging' },
     { name: 'Dental', icon: 'tooth', color: '#2F6B53', soft: '#E8EFE5', blurb: 'Dental consults & procedures' },
-    { name: 'Eye Care', icon: 'eye', color: '#1F7A8C', soft: '#E4F1F3', blurb: 'Optical & ophthalmology care' }
+    { name: 'Urology', icon: 'crosshair', color: '#2469B4', soft: '#E9F1FA', blurb: 'Urinary & prostate care' },
+    { name: 'Nephrology', icon: 'flask', color: '#7A5AA6', soft: '#F0EBF9', blurb: 'Kidney health & follow-ups' },
+    { name: 'Rheumatology', icon: 'bone', color: '#BE5D41', soft: '#F8E9E3', blurb: 'Arthritis & autoimmune care' }
   ];
 
+  const LOCATIONS = [
+    { name: 'All Bengaluru', detail: 'Every listed hospital and pharmacy', coords: [12.9716, 77.5946] },
+    { name: 'Indiranagar', detail: 'East Bengaluru', coords: [12.9719, 77.6412] },
+    { name: 'Koramangala', detail: 'South-east Bengaluru', coords: [12.9352, 77.6245] },
+    { name: 'HSR Layout', detail: 'South-east Bengaluru', coords: [12.9121, 77.6446] },
+    { name: 'Jayanagar', detail: 'South Bengaluru', coords: [12.9308, 77.5838] },
+    { name: 'Malleshwaram', detail: 'North-west Bengaluru', coords: [13.0035, 77.5709] },
+    { name: 'Rajajinagar', detail: 'West Bengaluru', coords: [12.9916, 77.5540] },
+    { name: 'RR Nagar', detail: 'Rajarajeshwari Nagar', coords: [12.9272, 77.5180] },
+    { name: 'Whitefield', detail: 'East Bengaluru', coords: [12.9698, 77.7500] },
+    { name: 'Electronic City', detail: 'South Bengaluru', coords: [12.8452, 77.6602] },
+    { name: 'Yelahanka', detail: 'North Bengaluru', coords: [13.1007, 77.5963] }
+  ];
+
+  const MAPS_BASE = 'https://www.google.com/maps';
+  const mapsSearchUrl = (name, address) => `${MAPS_BASE}/search/?api=1&query=${encodeURIComponent(name + ', ' + address)}`;
+  const mapsDirectionsUrl = (name, address) => `${MAPS_BASE}/dir/?api=1&destination=${encodeURIComponent(name + ', ' + address)}`;
+
+  // Facility names, addresses, phones and official pages below were checked against
+  // public hospital/pharmacy sources in November 2026. Ratings, fees, availability,
+  // queue positions and wait times are simulated demo data.
   const CLINICS = [
     {
-      id: 'nova-indiranagar', name: 'Nova Health Clinic', short: 'Nova Health', prefix: 'N', monogram: 'NH',
-      type: 'Multi-specialty clinic', area: 'Indiranagar', address: '100 Feet Road, Indiranagar, Bengaluru 560038',
-      distance: 1.2, rating: 4.8, reviews: 326, fee: 450, open: true, hours: '8:00 AM – 9:00 PM',
-      phone: '+91 80 4123 8890', accent: '#2F9670', soft: '#E8EFE5',
-      departments: ['General Medicine', 'Dermatology', 'Paediatrics'],
-      tags: ['General Medicine', 'Dermatology', 'Paediatrics'],
-      about: 'A calm, neighbourhood multi-specialty clinic with same-day consults, an in-house pharmacy counter and a live token queue. Walk in, or join from home and arrive closer to your turn.',
-      amenities: ['Parking', 'Card & UPI', 'Wheelchair access', 'Pharmacy nearby'],
+      id: 'manipal-indiranagar', name: 'Manipal Clinic Indiranagar', short: 'Manipal Indiranagar', prefix: 'MI', monogram: 'MI',
+      type: 'Multispeciality clinic', area: 'Indiranagar',
+      address: '#352, Chinmaya Mission Hospital Rd, Stage 2, Hoysala Nagar, Indiranagar, Bengaluru 560038',
+      coords: [12.9784, 77.6408], rating: 4.7, reviews: 284, fee: 700, open: true, hours: 'OPD hours vary · call ahead',
+      phone: '+91 80 2222 1111', accent: '#2F9670', soft: '#E8EFE5',
+      website: 'https://www.manipalhospitals.com/clinics-indiranagar/', sourceName: 'Manipal Hospitals',
+      departments: ['General Medicine', 'Urology', 'Rheumatology'],
+      tags: ['Multispeciality clinic', 'Infectious diseases', 'Urology', 'Rheumatology'],
+      about: 'An outpatient clinic of the Manipal Hospitals network on Chinmaya Mission Hospital Road, Indiranagar. The hospital lists more than 20 specialities here, including internal medicine, urology and rheumatology.',
       doctors: [
-        { id: 'kavya', name: 'Dr. Kavya Reddy', dept: 'General Medicine', qualification: 'MBBS, MD (Internal Medicine)', experience: 12, languages: ['English', 'Kannada', 'Hindi'], next: 'Today, 10:30 AM', initials: 'KR', tone: 'teal' },
-        { id: 'arjun', name: 'Dr. Arjun Mehta', dept: 'Dermatology', qualification: 'MBBS, MD (Dermatology)', experience: 9, languages: ['English', 'Hindi'], next: 'Today, 11:15 AM', initials: 'AM', tone: 'gold' },
-        { id: 'nisha', name: 'Dr. Nisha Rao', dept: 'Paediatrics', qualification: 'MBBS, DCH', experience: 14, languages: ['English', 'Kannada'], next: 'Today, 12:00 PM', initials: 'NR', tone: 'blue' }
+        { id: 'neha-mishra', name: 'Dr. Neha Mishra', dept: 'General Medicine', qualification: 'HOD & Consultant – Infectious Diseases', next: 'Today, 10:30 AM', initials: 'NM', tone: 'teal' },
+        { id: 'sarat-dash', name: 'Dr. Sarat Chandra Dash', dept: 'Urology', qualification: 'Consultant – Urology', next: 'Today, 11:15 AM', initials: 'SD', tone: 'blue' },
+        { id: 'abhishek-patil', name: 'Dr. Abhishek Patil', dept: 'Rheumatology', qualification: 'HOD & Consultant – Rheumatology & Clinical Immunology', next: 'Today, 12:00 PM', initials: 'AP', tone: 'gold' }
       ],
       services: [
-        { id: 'gm-consult', name: 'General consultation', dept: 'General Medicine', fee: 450, duration: '15 min', note: 'Fever, cough, routine check-ups and follow-ups.' },
-        { id: 'skin-consult', name: 'Skin consultation', dept: 'Dermatology', fee: 650, duration: '20 min', note: 'Acne, rashes, hair loss and skin allergies.' },
-        { id: 'child-consult', name: 'Child consultation', dept: 'Paediatrics', fee: 550, duration: '20 min', note: 'Growth checks, common illnesses and advice.' },
-        { id: 'dressing', name: 'Dressing & wound care', dept: 'General Medicine', fee: 300, duration: '15 min', note: 'Dressing changes and minor wound care.' },
-        { id: 'screening', name: 'BP & sugar screening', dept: 'General Medicine', fee: 200, duration: '10 min', note: 'Quick vitals check with a nurse.' }
+        { id: 'gm-consult', name: 'General medicine consultation', dept: 'General Medicine', fee: 700, duration: '15 min', note: 'Fever, infections and routine physician review.' },
+        { id: 'id-consult', name: 'Infectious disease consultation', dept: 'General Medicine', fee: 900, duration: '20 min', note: 'Complex or recurrent infections; call to confirm availability.' },
+        { id: 'urology-consult', name: 'Urology consultation', dept: 'Urology', fee: 800, duration: '20 min', note: 'Urinary, prostate and kidney-related concerns.' },
+        { id: 'rheum-consult', name: 'Rheumatology consultation', dept: 'Rheumatology', fee: 800, duration: '20 min', note: 'Arthritis, autoimmune and joint pain review.' }
       ]
     },
     {
-      id: 'aster-koramangala', name: 'Aster Multispeciality Hospital', short: 'Aster Hospital', prefix: 'A', monogram: 'AH',
-      type: 'Multispeciality hospital', area: 'Koramangala', address: '80 Feet Road, 4th Block, Koramangala, Bengaluru 560034',
-      distance: 3.4, rating: 4.7, reviews: 812, fee: 700, open: true, hours: 'Open 24 hours',
-      phone: '+91 80 4192 2200', accent: '#2469B4', soft: '#E9F1FA',
-      departments: ['Cardiology', 'Orthopaedics', 'Diagnostics'],
-      tags: ['Cardiology', 'Orthopaedics', 'Diagnostics', '24×7'],
-      about: 'A full-service hospital with cardiology, orthopaedics and diagnostics under one roof. Emergency care runs around the clock, with priority queue access for follow-up patients.',
-      amenities: ['Emergency care', 'Parking', 'Insurance desk', 'Pharmacy', 'Wheelchair access', 'Lab on site'],
+      id: 'st-johns-koramangala', name: "St. John's Medical College Hospital", short: "St. John's Hospital", prefix: 'SJ', monogram: 'SJ',
+      type: 'Teaching hospital', area: 'Koramangala',
+      address: 'Sarjapur Road, John Nagar, Koramangala, Bengaluru 560034',
+      coords: [12.9345, 77.6205], rating: 4.6, reviews: 1204, fee: 300, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 2206 5000', accent: '#2469B4', soft: '#E9F1FA',
+      website: 'https://www.stjohns.in/hospital/', sourceName: "St. John's Medical College Hospital",
+      departments: ['Cardiology', 'Paediatrics', 'Orthopaedics'],
+      tags: ['Teaching hospital', 'Cardiology', 'Paediatrics', 'Orthopaedics'],
+      about: 'A teaching hospital and medical college on Sarjapur Road in Koramangala. The hospital provides multi-speciality care and runs a 24-hour emergency service.',
       doctors: [
-        { id: 'rohan', name: 'Dr. Rohan Kulkarni', dept: 'Cardiology', qualification: 'MBBS, MD, DM (Cardiology)', experience: 16, languages: ['English', 'Kannada', 'Hindi'], next: 'Today, 11:00 AM', initials: 'RK', tone: 'blue' },
-        { id: 'sneha', name: 'Dr. Sneha Bhat', dept: 'Orthopaedics', qualification: 'MBBS, MS (Orthopaedics)', experience: 11, languages: ['English', 'Kannada'], next: 'Today, 12:15 PM', initials: 'SB', tone: 'teal' },
-        { id: 'imran', name: 'Dr. Imran Sheikh', dept: 'Diagnostics', qualification: 'MBBS, MD (Radiodiagnosis)', experience: 13, languages: ['English', 'Hindi'], next: 'Today, 10:45 AM', initials: 'IS', tone: 'gold' }
+        { id: 'kiron-varghese', name: 'Dr. Kiron Varghese', dept: 'Cardiology', qualification: 'Consultant Cardiologist', next: 'Today, 10:00 AM', initials: 'KV', tone: 'coral' },
+        { id: 'deena-kumari', name: 'Dr. Deena Kumari S', dept: 'Paediatrics', qualification: 'Consultant Paediatrician – Paediatric Intensive Care', next: 'Today, 11:30 AM', initials: 'DK', tone: 'blue' },
+        { id: 'manohar-rao', name: 'Dr. Manohar Rao H.R.', dept: 'Orthopaedics', qualification: 'Assistant Professor – Orthopaedics', next: 'Today, 12:15 PM', initials: 'MR', tone: 'teal' }
       ],
       services: [
-        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 700, duration: '20 min', note: 'Heart health reviews, BP and cholesterol care.' },
-        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 700, duration: '20 min', note: 'Joint pain, fractures and mobility concerns.' },
-        { id: 'ecg', name: 'ECG', dept: 'Diagnostics', fee: 350, duration: '15 min', note: 'Resting electrocardiogram with report.' },
-        { id: 'xray', name: 'Digital X-ray', dept: 'Diagnostics', fee: 450, duration: '15 min', note: 'Single view, radiologist-reported.' },
-        { id: 'checkup', name: 'Full body check-up', dept: 'Diagnostics', fee: 2499, duration: '90 min', note: 'Essential bloodwork, ECG and physician review.' }
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 500, duration: '20 min', note: 'Heart health reviews, blood pressure and follow-ups.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 250, duration: '15 min', note: 'Resting electrocardiogram with report.' },
+        { id: 'child-consult', name: 'Child consultation', dept: 'Paediatrics', fee: 400, duration: '20 min', note: 'Common childhood illnesses and growth checks.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 500, duration: '20 min', note: 'Joint pain, fractures and mobility concerns.' }
       ]
     },
     {
-      id: 'meraki-hsr', name: 'Meraki Dental Studio', short: 'Meraki Dental', prefix: 'M', monogram: 'MD',
-      type: 'Dental studio', area: 'HSR Layout', address: '27th Main Road, Sector 2, HSR Layout, Bengaluru 560102',
-      distance: 2.1, rating: 4.9, reviews: 204, fee: 500, open: true, hours: '9:00 AM – 8:00 PM',
-      phone: '+91 80 4371 5566', accent: '#CD9D4B', soft: '#FBF0D9',
-      departments: ['Dental'],
-      tags: ['Dental', 'Cosmetic dentistry', 'Kids dentistry'],
-      about: 'A boutique dental studio focused on gentle, unhurried appointments. Digital X-rays and treatment plans are shared on screen before anything begins.',
-      amenities: ['Digital X-ray', 'Card & UPI', 'Parking', 'Sterilised tools'],
+      id: 'narayana-hsr', name: 'Narayana Multispeciality Hospital, HSR Layout', short: 'Narayana HSR', prefix: 'NH', monogram: 'NH',
+      type: 'Multispeciality hospital', area: 'HSR Layout',
+      address: 'Basant Health Centre Building, No. 1, 18th Main, opp. HSR Club, Sector 3, HSR Layout, Bengaluru 560102',
+      coords: [12.9121, 77.6446], rating: 4.6, reviews: 638, fee: 500, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 6926 6140', accent: '#33B7C9', soft: '#E6F6F8',
+      website: 'https://www.narayanahealth.org/hospitals-clinics/bangalore/narayana-multispeciality-hospital-hsr-bangalore', sourceName: 'Narayana Health',
+      departments: ['General Medicine', 'Dermatology', 'Paediatrics', 'Orthopaedics'],
+      tags: ['Multispeciality hospital', 'General medicine', 'Dermatology', 'Paediatrics'],
+      about: 'A Narayana Health multispeciality hospital in Sector 3, HSR Layout, opposite the HSR Club. The hospital lists general medicine, dermatology, paediatrics and orthopaedics among its services.',
       doctors: [
-        { id: 'diya', name: 'Dr. Diya Kapoor', dept: 'Dental', qualification: 'BDS, MDS (Conservative Dentistry)', experience: 8, languages: ['English', 'Hindi', 'Kannada'], next: 'Today, 10:00 AM', initials: 'DK', tone: 'gold' },
-        { id: 'rakesh', name: 'Dr. Rakesh Nair', dept: 'Dental', qualification: 'BDS, MDS (Orthodontics)', experience: 13, languages: ['English', 'Kannada'], next: 'Today, 11:30 AM', initials: 'RN', tone: 'teal' }
+        { id: 'gowtham', name: 'Dr. Gowtham', dept: 'General Medicine', qualification: 'General Practitioner', next: 'Today, 10:15 AM', initials: 'G', tone: 'teal' },
+        { id: 'uday-kumar', name: 'Dr. Uday Kumar', dept: 'Dermatology', qualification: 'Consultant Dermatologist', next: 'Today, 11:00 AM', initials: 'UK', tone: 'gold' },
+        { id: 'abhinav-malhotra', name: 'Dr. Abhinav Malhotra', dept: 'Paediatrics', qualification: 'Consultant Paediatrician', next: 'Today, 11:45 AM', initials: 'AM', tone: 'blue' },
+        { id: 'mj-saji', name: 'Dr. M J Saji', dept: 'Orthopaedics', qualification: 'Consultant Orthopaedic Surgeon', next: 'Today, 12:30 PM', initials: 'MS', tone: 'coral' }
       ],
       services: [
-        { id: 'dental-check', name: 'Dental check-up', dept: 'Dental', fee: 500, duration: '20 min', note: 'Exam, digital X-ray if needed, and a plan.' },
-        { id: 'scaling', name: 'Scaling & polishing', dept: 'Dental', fee: 1200, duration: '30 min', note: 'Ultrasonic cleaning and stain removal.' },
-        { id: 'filling', name: 'Composite filling', dept: 'Dental', fee: 900, duration: '30 min', note: 'Tooth-coloured filling for small cavities.' },
-        { id: 'root-canal', name: 'Root canal treatment', dept: 'Dental', fee: 4500, duration: '60 min', note: 'Single-sitting RCT with digital imaging.' }
+        { id: 'gm-consult', name: 'General medicine consultation', dept: 'General Medicine', fee: 500, duration: '15 min', note: 'Fever, cough and routine health concerns.' },
+        { id: 'derm-consult', name: 'Dermatology consultation', dept: 'Dermatology', fee: 600, duration: '20 min', note: 'Acne, rashes, hair loss and skin allergies.' },
+        { id: 'child-consult', name: 'Child consultation', dept: 'Paediatrics', fee: 550, duration: '20 min', note: 'Common illnesses and growth checks.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 650, duration: '20 min', note: 'Back, knee, shoulder and sports injuries.' }
       ]
     },
     {
-      id: 'clearsight-jayanagar', name: 'ClearSight Eye Centre', short: 'ClearSight', prefix: 'C', monogram: 'CS',
-      type: 'Eye clinic', area: 'Jayanagar', address: '11th Main, 4th Block, Jayanagar, Bengaluru 560011',
-      distance: 4.6, rating: 4.8, reviews: 451, fee: 400, open: true, hours: '9:00 AM – 7:00 PM',
-      phone: '+91 80 4268 7790', accent: '#1F7A8C', soft: '#E4F1F3',
-      departments: ['Eye Care'],
-      tags: ['Eye care', 'Optical store', 'Cataract', 'Retina'],
-      about: 'Comprehensive eye care for adults and children, from routine vision checks to cataract and retina screening. An in-house optical store makes same-day lens orders easy.',
-      amenities: ['Optical store', 'Wheelchair access', 'Parking', 'Insurance desk'],
+      id: 'sagar-jayanagar', name: 'Sagar Hospitals, Jayanagar', short: 'Sagar Jayanagar', prefix: 'SG', monogram: 'SG',
+      type: 'Multispeciality hospital', area: 'Jayanagar',
+      address: '#44/54, 30th Cross Road, Tilak Nagar, Jayanagar, Bengaluru 560041',
+      coords: [12.9308, 77.5838], rating: 4.7, reviews: 932, fee: 500, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 6955 5555', accent: '#2F6B53', soft: '#E8EFE5',
+      website: 'https://www.sagarhospitals.in/', sourceName: 'Sagar Hospitals',
+      departments: ['General Medicine', 'Cardiology', 'Paediatrics', 'Orthopaedics'],
+      tags: ['Multispeciality hospital', 'Cardiology', 'Paediatrics', 'NABH accredited'],
+      about: 'A NABH-accredited multispeciality hospital on 30th Cross Road, Tilak Nagar, Jayanagar. Sagar Hospitals lists cardiology, internal medicine, paediatrics and orthopaedics among its departments.',
       doctors: [
-        { id: 'anil', name: 'Dr. Anil Kumar', dept: 'Eye Care', qualification: 'MBBS, MS (Ophthalmology)', experience: 18, languages: ['English', 'Kannada'], next: 'Today, 10:15 AM', initials: 'AK', tone: 'blue' },
-        { id: 'priya', name: 'Dr. Priya Deshpande', dept: 'Eye Care', qualification: 'MBBS, DO, DNB', experience: 10, languages: ['English', 'Hindi', 'Marathi'], next: 'Today, 12:30 PM', initials: 'PD', tone: 'coral' }
+        { id: 'b-k-raghunandan', name: 'Dr. B K Raghunandan', dept: 'Cardiology', qualification: 'Consultant Cardiologist', next: 'Today, 10:45 AM', initials: 'BR', tone: 'coral' },
+        { id: 'raghunath-c-n', name: 'Dr. Raghunath C N', dept: 'Paediatrics', qualification: 'Consultant Paediatrician', next: 'Today, 11:30 AM', initials: 'RC', tone: 'blue' },
+        { id: 'chethan-nagaraj', name: 'Dr. Chethan Nagaraj', dept: 'Orthopaedics', qualification: 'Consultant Orthopaedic, Arthroscopy & Joint Replacement Surgeon', next: 'Today, 12:00 PM', initials: 'CN', tone: 'teal' },
+        { id: 'dwijendra-prasad', name: 'Dr. Dwijendra Prasad', dept: 'General Medicine', qualification: 'Consultant Internal Medicine', next: 'Today, 12:30 PM', initials: 'DP', tone: 'gold' }
       ],
       services: [
-        { id: 'eye-check', name: 'Comprehensive eye check', dept: 'Eye Care', fee: 400, duration: '20 min', note: 'Vision, refraction and eye pressure.' },
-        { id: 'lens-fitting', name: 'Contact lens fitting', dept: 'Eye Care', fee: 700, duration: '30 min', note: 'Corneal measurements and trial fitting.' },
-        { id: 'cataract-screening', name: 'Cataract screening', dept: 'Eye Care', fee: 500, duration: '20 min', note: 'Slit-lamp exam and surgical counselling.' },
-        { id: 'retina-scan', name: 'Retina scan', dept: 'Eye Care', fee: 900, duration: '20 min', note: 'Digital fundus imaging with report.' }
+        { id: 'gm-consult', name: 'Internal medicine consultation', dept: 'General Medicine', fee: 500, duration: '20 min', note: 'Adult general medicine and follow-up care.' },
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 600, duration: '20 min', note: 'Heart health, blood pressure and cholesterol reviews.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 300, duration: '15 min', note: 'Resting ECG with same-day report.' },
+        { id: 'child-consult', name: 'Child consultation', dept: 'Paediatrics', fee: 500, duration: '20 min', note: 'Fever, nutrition and routine child health checks.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 600, duration: '20 min', note: 'Joint pain, injury and mobility concerns.' }
       ]
     },
     {
-      id: 'bloom-malleshwaram', name: 'Bloom Women & Child Clinic', short: 'Bloom Clinic', prefix: 'B', monogram: 'BC',
-      type: 'Women & child clinic', area: 'Malleshwaram', address: '8th Cross, Sampige Road, Malleshwaram, Bengaluru 560003',
-      distance: 5.2, rating: 4.9, reviews: 167, fee: 600, open: true, hours: '9:00 AM – 6:30 PM',
-      phone: '+91 80 4455 1203', accent: '#33B7C9', soft: '#E6F6F8',
-      departments: ['Paediatrics', 'General Medicine'],
-      tags: ['Paediatrics', 'Vaccination', 'Newborn care'],
-      about: 'A warm, child-first clinic with a separate play area and quiet vaccination room. Paediatricians and physicians work together on family health plans.',
-      amenities: ['Play area', 'Vaccination room', 'Parking', 'Card & UPI'],
+      id: 'manipal-malleshwaram', name: 'Manipal Hospital Malleshwaram', short: 'Manipal Malleshwaram', prefix: 'MM', monogram: 'MM',
+      type: 'Multispeciality hospital', area: 'Malleshwaram',
+      address: 'No. 71, 11th Main Road, opposite Railway Station, Malleshwaram, Bengaluru 560003',
+      coords: [13.0035, 77.5709], rating: 4.6, reviews: 741, fee: 700, open: true, hours: 'Open 24 hours',
+      phone: '1800 102 5555', accent: '#7A5AA6', soft: '#F0EBF9',
+      website: 'https://www.manipalhospitals.com/malleshwaram/', sourceName: 'Manipal Hospitals',
+      departments: ['General Medicine', 'Dermatology', 'Orthopaedics'],
+      tags: ['Multispeciality hospital', 'Internal medicine', 'Dermatology', 'Orthopaedics'],
+      about: 'A Manipal Hospitals multispeciality hospital on 11th Main Road, Malleshwaram, opposite the railway station. Publicly listed consultants include internal medicine, dermatology and orthopaedics.',
       doctors: [
-        { id: 'shalini', name: 'Dr. Shalini Hegde', dept: 'Paediatrics', qualification: 'MBBS, MD (Paediatrics)', experience: 15, languages: ['English', 'Kannada', 'Hindi'], next: 'Today, 10:30 AM', initials: 'SH', tone: 'teal' },
-        { id: 'farah', name: 'Dr. Farah Ali', dept: 'General Medicine', qualification: 'MBBS, MD (Internal Medicine)', experience: 9, languages: ['English', 'Hindi', 'Urdu'], next: 'Today, 11:45 AM', initials: 'FA', tone: 'coral' }
+        { id: 'sharada-shekar', name: 'Dr. Sharada Shekar', dept: 'General Medicine', qualification: 'Consultant – Internal Medicine', next: 'Today, 10:30 AM', initials: 'SS', tone: 'teal' },
+        { id: 'ritika-shanmugam', name: 'Dr. Ritika Shanmugam', dept: 'Dermatology', qualification: 'Consultant – Dermatology & Cosmetology', next: 'Today, 11:15 AM', initials: 'RS', tone: 'gold' },
+        { id: 'anand-galagali', name: 'Dr. Anand T Galagali', dept: 'Orthopaedics', qualification: 'Consultant Orthopaedic Surgeon', next: 'Today, 12:00 PM', initials: 'AG', tone: 'blue' }
       ],
       services: [
-        { id: 'child-consult', name: 'Child consultation', dept: 'Paediatrics', fee: 600, duration: '20 min', note: 'Fever, growth, nutrition and behaviour.' },
-        { id: 'vaccination', name: 'Vaccination', dept: 'Paediatrics', fee: 450, duration: '15 min', note: 'Routine immunisation with digital records.' },
-        { id: 'newborn-check', name: 'Newborn check', dept: 'Paediatrics', fee: 650, duration: '20 min', note: 'Weight, feeding and development review.' },
-        { id: 'family-consult', name: 'Family physician consult', dept: 'General Medicine', fee: 600, duration: '20 min', note: 'Adult general medicine and follow-ups.' }
+        { id: 'gm-consult', name: 'Internal medicine consultation', dept: 'General Medicine', fee: 700, duration: '20 min', note: 'Adult medicine, diabetes and routine reviews.' },
+        { id: 'derm-consult', name: 'Dermatology consultation', dept: 'Dermatology', fee: 750, duration: '20 min', note: 'Skin, hair and nail concerns.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 750, duration: '20 min', note: 'Bone, joint and mobility concerns.' }
       ]
     },
     {
-      id: 'citycare-whitefield', name: 'CityCare Diagnostics', short: 'CityCare', prefix: 'D', monogram: 'CD',
-      type: 'Diagnostic centre', area: 'Whitefield', address: 'ITPL Main Road, Whitefield, Bengaluru 560066',
-      distance: 7.8, rating: 4.6, reviews: 538, fee: 300, open: true, hours: '7:00 AM – 8:00 PM',
-      phone: '+91 80 4110 6622', accent: '#7A5AA6', soft: '#F0EBF9',
-      departments: ['Diagnostics'],
-      tags: ['Diagnostics', 'Lab tests', 'Scans', 'Home collection'],
-      about: 'A walk-in diagnostic centre with NABL-accredited lab partners, same-day reports for most tests and home sample collection across East Bengaluru.',
-      amenities: ['Home collection', 'Digital reports', 'Parking', 'Insurance desk'],
+      id: 'fortis-rajajinagar', name: 'Fortis Hospital, Rajajinagar', short: 'Fortis Rajajinagar', prefix: 'FR', monogram: 'FR',
+      type: 'Multispeciality hospital', area: 'Rajajinagar',
+      address: '111, Chord Road, opp. Rajajinagar 1st Block, 2nd Stage, Bengaluru 560086',
+      coords: [12.9916, 77.5540], rating: 4.6, reviews: 588, fee: 800, open: true, hours: 'Open 24 hours',
+      phone: '+91 95383 11144', accent: '#BE5D41', soft: '#F8E9E3',
+      website: 'https://www.fortishealthcare.com/location/fortis-hospital-rajajinagar-bengaluru', sourceName: 'Fortis Healthcare',
+      departments: ['General Medicine', 'Nephrology'],
+      tags: ['Multispeciality hospital', 'Internal medicine', 'Nephrology', 'NABH accredited'],
+      about: 'A 48-bed NABH-accredited multispeciality hospital on Chord Road, Rajajinagar, with 2 operating theatres and 10 ICU beds according to Fortis Healthcare.',
       doctors: [
-        { id: 'manoj', name: 'Dr. Manoj Pillai', dept: 'Diagnostics', qualification: 'MBBS, MD (Pathology)', experience: 12, languages: ['English', 'Malayalam', 'Hindi'], next: 'Today, 10:00 AM', initials: 'MP', tone: 'gold' },
-        { id: 'ritu', name: 'Dr. Ritu Jain', dept: 'Diagnostics', qualification: 'MBBS, DMRD', experience: 8, languages: ['English', 'Hindi'], next: 'Today, 11:00 AM', initials: 'RJ', tone: 'coral' }
+        { id: 'ramachandra-prabhu', name: 'Dr. Ramachandra Prabhu H D', dept: 'General Medicine', qualification: 'Senior Consultant – Internal Medicine', next: 'Today, 10:45 AM', initials: 'RP', tone: 'teal' },
+        { id: 'kc-gurudev', name: 'Dr. K C Gurudev', dept: 'Nephrology', qualification: 'Senior Consultant – Nephrology', next: 'Today, 11:30 AM', initials: 'KG', tone: 'blue' }
       ],
       services: [
-        { id: 'blood-test', name: 'Complete blood count', dept: 'Diagnostics', fee: 300, duration: '10 min', note: 'Same-day report, no fasting needed.' },
-        { id: 'lipid', name: 'Lipid profile', dept: 'Diagnostics', fee: 650, duration: '10 min', note: '10–12 hour fasting recommended.' },
-        { id: 'full-checkup', name: 'Full body check-up', dept: 'Diagnostics', fee: 1800, duration: '90 min', note: 'Bloodwork, urine and physician review.' },
-        { id: 'mri', name: 'MRI scan (one region)', dept: 'Diagnostics', fee: 4500, duration: '45 min', note: 'Appointment-based; radiologist report included.' }
+        { id: 'gm-consult', name: 'Internal medicine consultation', dept: 'General Medicine', fee: 800, duration: '20 min', note: 'Adult general medicine and follow-up care.' },
+        { id: 'nephro-consult', name: 'Nephrology consultation', dept: 'Nephrology', fee: 900, duration: '20 min', note: 'Kidney health reviews and follow-up care.' },
+        { id: 'kidney-review', name: 'Kidney function review', dept: 'Nephrology', fee: 600, duration: '15 min', note: 'Review of kidney function reports; bring recent tests.' }
       ]
     },
     {
-      id: 'orthoone-ecity', name: 'OrthoOne Clinic', short: 'OrthoOne', prefix: 'O', monogram: 'O1',
-      type: 'Orthopaedic clinic', area: 'Electronic City', address: 'Neeladri Road, Electronic City Phase 1, Bengaluru 560100',
-      distance: 9.1, rating: 4.7, reviews: 289, fee: 550, open: true, hours: '8:30 AM – 8:00 PM',
-      phone: '+91 80 4390 1188', accent: '#BE5D41', soft: '#F8E9E3',
-      departments: ['Orthopaedics'],
-      tags: ['Orthopaedics', 'Physiotherapy', 'Sports injury'],
-      about: 'Focused orthopaedic care for back, knee and shoulder concerns, with on-site physiotherapy and digital X-ray. Sports-injury reviews are available six days a week.',
-      amenities: ['Digital X-ray', 'Physiotherapy', 'Parking', 'Card & UPI'],
+      id: 'sparsh-rr-nagar', name: 'SPARSH Hospital, RR Nagar', short: 'SPARSH RR Nagar', prefix: 'SR', monogram: 'SR',
+      type: 'Multispeciality hospital', area: 'RR Nagar',
+      address: '8, Ideal Homes HBCS Layout, Javarandoddi, RR Nagar, Bengaluru 560098',
+      coords: [12.9272, 77.5180], rating: 4.7, reviews: 856, fee: 700, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 6591 4602', accent: '#1F7A8C', soft: '#E4F1F3',
+      website: 'https://www.sparshhospital.com/hospitals/ss-sparsh-hospital-rr-nagar/', sourceName: 'SPARSH Hospital',
+      departments: ['General Medicine', 'Cardiology', 'Orthopaedics', 'Diagnostics'],
+      tags: ['Multispeciality hospital', 'Cardiac sciences', 'Orthopaedics', 'Radiology'],
+      about: 'A 400-bed tertiary care hospital on Mysore Road in Rajarajeshwari Nagar, according to SPARSH Hospital. It lists cardiac sciences, orthopaedics, general medicine and radiology.',
       doctors: [
-        { id: 'sanjay', name: 'Dr. Sanjay Gowda', dept: 'Orthopaedics', qualification: 'MBBS, MS (Orthopaedics)', experience: 17, languages: ['English', 'Kannada'], next: 'Today, 9:45 AM', initials: 'SG', tone: 'coral' },
-        { id: 'neha', name: 'Dr. Neha Kulkarni', dept: 'Orthopaedics', qualification: 'MBBS, DNB (Orthopaedics)', experience: 9, languages: ['English', 'Hindi', 'Marathi'], next: 'Today, 11:00 AM', initials: 'NK', tone: 'blue' }
+        { id: 'hemanth-hp', name: 'Dr. Hemanth H.P.', dept: 'General Medicine', qualification: 'Consultant – General Medicine', next: 'Today, 10:15 AM', initials: 'HH', tone: 'teal' },
+        { id: 'chandrashekara-cm', name: 'Dr. Chandrashekara C M', dept: 'Orthopaedics', qualification: 'Consultant – Orthopaedics', next: 'Today, 11:00 AM', initials: 'CC', tone: 'gold' },
+        { id: 'ashwini-pasarad', name: 'Dr. Ashwini Kumar Pasarad', dept: 'Cardiology', qualification: 'Consultant – Cardiac Sciences', next: 'Today, 11:45 AM', initials: 'AP', tone: 'coral' },
+        { id: 'indiresh-desai', name: 'Dr. Indiresh Desai', dept: 'Diagnostics', qualification: 'Consultant – Radiology', next: 'Today, 12:30 PM', initials: 'ID', tone: 'blue' }
       ],
       services: [
-        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 550, duration: '20 min', note: 'Back, knee, shoulder and sports injuries.' },
-        { id: 'xray', name: 'Digital X-ray', dept: 'Orthopaedics', fee: 400, duration: '15 min', note: 'Single view with radiologist report.' },
-        { id: 'physio', name: 'Physiotherapy session', dept: 'Orthopaedics', fee: 700, duration: '45 min', note: 'Guided exercise and pain management.' },
-        { id: 'fracture-care', name: 'Fracture follow-up', dept: 'Orthopaedics', fee: 850, duration: '30 min', note: 'Cast review, imaging and rehab plan.' }
+        { id: 'gm-consult', name: 'General medicine consultation', dept: 'General Medicine', fee: 700, duration: '20 min', note: 'Adult general medicine and routine reviews.' },
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 800, duration: '20 min', note: 'Heart health reviews and follow-up care.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 350, duration: '15 min', note: 'Resting ECG with report.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 750, duration: '20 min', note: 'Bone, joint and mobility concerns.' },
+        { id: 'xray', name: 'Digital X-ray', dept: 'Diagnostics', fee: 500, duration: '15 min', note: 'Single view with radiologist report.' }
       ]
     },
     {
-      id: 'heartline-yelahanka', name: 'Heartline Cardiology Centre', short: 'Heartline', prefix: 'H', monogram: 'HC',
-      type: 'Cardiology centre', area: 'Yelahanka', address: 'Sector 4, Yelahanka New Town, Bengaluru 560064',
-      distance: 10.4, rating: 4.8, reviews: 192, fee: 800, open: true, hours: '9:00 AM – 6:00 PM',
-      phone: '+91 80 4288 9911', accent: '#C05C3F', soft: '#F9E9E4',
-      departments: ['Cardiology'],
-      tags: ['Cardiology', 'ECG', 'Echocardiography'],
-      about: 'A dedicated heart clinic for preventive cardiology, hypertension and post-procedure follow-up, with same-visit ECG and echocardiography.',
-      amenities: ['ECG on site', 'Echo lab', 'Parking', 'Insurance desk'],
+      id: 'manipal-whitefield', name: 'Manipal Hospital Whitefield', short: 'Manipal Whitefield', prefix: 'MW', monogram: 'MW',
+      type: 'Multispeciality hospital', area: 'Whitefield',
+      address: 'ITPL Main Road, opposite Prestige Shantiniketan, Whitefield, Bengaluru 560066',
+      coords: [12.9698, 77.7500], rating: 4.6, reviews: 1012, fee: 800, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 2222 1111', accent: '#C05C3F', soft: '#F8E9E3',
+      website: 'https://www.manipalhospitals.com/whitefield/', sourceName: 'Manipal Hospitals',
+      departments: ['Cardiology', 'Orthopaedics'],
+      tags: ['Multispeciality hospital', 'Cardiology', 'Electrophysiology', 'Orthopaedics'],
+      about: 'A Manipal Hospitals multispeciality hospital on ITPL Main Road, Whitefield, opposite Prestige Shantiniketan. Publicly listed consultants include cardiology, electrophysiology and orthopaedics.',
       doctors: [
-        { id: 'ashok', name: 'Dr. Ashok Varma', dept: 'Cardiology', qualification: 'MBBS, MD, DM (Cardiology)', experience: 20, languages: ['English', 'Kannada', 'Telugu'], next: 'Today, 10:30 AM', initials: 'AV', tone: 'coral' },
-        { id: 'meghna', name: 'Dr. Meghna Suresh', dept: 'Cardiology', qualification: 'MBBS, MD, DNB (Cardiology)', experience: 11, languages: ['English', 'Malayalam'], next: 'Today, 12:00 PM', initials: 'MS', tone: 'teal' }
+        { id: 'sandesh-prabhu', name: 'Dr. Sandesh Prabhu', dept: 'Cardiology', qualification: 'Consultant – Cardiology & Electrophysiology', next: 'Today, 10:30 AM', initials: 'SP', tone: 'coral' },
+        { id: 'pradeep-haranahalli', name: 'Dr. Pradeep Haranahalli', dept: 'Cardiology', qualification: 'Consultant – Interventional Cardiology', next: 'Today, 11:15 AM', initials: 'PH', tone: 'blue' },
+        { id: 'girish-ba', name: 'Dr. Girish B.A', dept: 'Orthopaedics', qualification: 'Consultant Orthopaedic Surgeon', next: 'Today, 12:00 PM', initials: 'GB', tone: 'teal' }
       ],
       services: [
-        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 800, duration: '20 min', note: 'Heart health, BP and cholesterol reviews.' },
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 800, duration: '20 min', note: 'Heart health, rhythm and blood pressure reviews.' },
         { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 350, duration: '15 min', note: 'Resting ECG with same-day report.' },
         { id: 'echo', name: 'Echocardiography', dept: 'Cardiology', fee: 1800, duration: '30 min', note: 'Ultrasound imaging of heart function.' },
-        { id: 'stress-test', name: 'Treadmill stress test', dept: 'Cardiology', fee: 2200, duration: '45 min', note: 'Cardiologist-supervised exercise test.' }
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 800, duration: '20 min', note: 'Joint, spine and sports injury concerns.' }
+      ]
+    },
+    {
+      id: 'manipal-ecity', name: 'Manipal Hospital Electronic City', short: 'Manipal Electronic City', prefix: 'ME', monogram: 'ME',
+      type: 'Multispeciality hospital', area: 'Electronic City',
+      address: 'Neeladri Road, Electronics City Phase 1, Doddathoguru, Bengaluru 560100',
+      coords: [12.8452, 77.6602], rating: 4.6, reviews: 476, fee: 700, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 2222 1111', accent: '#2469B4', soft: '#E9F1FA',
+      website: 'https://www.manipalhospitals.com/electronicscity/', sourceName: 'Manipal Hospitals',
+      departments: ['Cardiology', 'Orthopaedics'],
+      tags: ['Multispeciality hospital', 'Cardiology', 'Orthopaedics', 'Joint replacement'],
+      about: 'A Manipal Hospitals multispeciality hospital on Neeladri Road, Electronics City Phase 1. Publicly listed consultants include interventional cardiology and orthopaedics.',
+      doctors: [
+        { id: 'hrishikesh-vemula', name: 'Dr. Hrishikesh Vemula', dept: 'Cardiology', qualification: 'Consultant – Interventional Cardiology', next: 'Today, 10:30 AM', initials: 'HV', tone: 'blue' },
+        { id: 'naveen-kumar-lv', name: 'Dr. Naveen Kumar L.V.', dept: 'Orthopaedics', qualification: 'Consultant – Orthopaedics', next: 'Today, 11:15 AM', initials: 'NK', tone: 'teal' },
+        { id: 'sumanth-l', name: 'Dr. Sumanth L', dept: 'Orthopaedics', qualification: 'Consultant – Orthopaedics', next: 'Today, 12:00 PM', initials: 'SL', tone: 'gold' }
+      ],
+      services: [
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 700, duration: '20 min', note: 'Heart health reviews and follow-up care.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 300, duration: '15 min', note: 'Resting ECG with report.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 700, duration: '20 min', note: 'Joint pain, injury and mobility concerns.' },
+        { id: 'joint-review', name: 'Joint replacement review', dept: 'Orthopaedics', fee: 800, duration: '25 min', note: 'Surgical opinion and post-operative follow-up.' }
+      ]
+    },
+    {
+      id: 'sparsh-yelahanka', name: 'SPARSH Hospital, Yelahanka', short: 'SPARSH Yelahanka', prefix: 'SY', monogram: 'SY',
+      type: 'Multispeciality hospital', area: 'Yelahanka',
+      address: 'No. 1474/138, International Airport Road, Kogilu Cross, Yelahanka, Bengaluru 560064',
+      coords: [13.1007, 77.5963], rating: 4.5, reviews: 312, fee: 700, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 6591 8375', accent: '#2F9670', soft: '#E8EFE5',
+      website: 'https://www.sparshhospital.com/hospitals/sparsh-hospital-yelahanka/', sourceName: 'SPARSH Hospital',
+      departments: ['Cardiology', 'Orthopaedics', 'Diagnostics', 'Dental'],
+      tags: ['Multispeciality hospital', 'Cardiac sciences', 'Orthopaedics', 'Dentistry'],
+      about: 'A SPARSH Hospital multispeciality hospital on International Airport Road at Kogilu Cross, Yelahanka. Publicly listed consultants include cardiac sciences, orthopaedics, radiology and dentistry.',
+      doctors: [
+        { id: 'akshay-kumar-singh', name: 'Dr. Akshay Kumar Singh', dept: 'Cardiology', qualification: 'Consultant – Cardiac Sciences', next: 'Today, 10:30 AM', initials: 'AK', tone: 'coral' },
+        { id: 'chetan-dojode', name: 'Dr. Chetan M Dojode', dept: 'Orthopaedics', qualification: 'Consultant – Orthopaedics', next: 'Today, 11:15 AM', initials: 'CD', tone: 'blue' },
+        { id: 'ashwini-p', name: 'Dr. Ashwini P', dept: 'Diagnostics', qualification: 'Consultant – Radiology', next: 'Today, 12:00 PM', initials: 'AP', tone: 'teal' },
+        { id: 'bhargav-kh', name: 'Dr. Bhargav K H', dept: 'Dental', qualification: 'Consultant – Dentistry', next: 'Today, 12:30 PM', initials: 'BH', tone: 'gold' }
+      ],
+      services: [
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 700, duration: '20 min', note: 'Heart health reviews and follow-up care.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 350, duration: '15 min', note: 'Resting ECG with report.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 750, duration: '20 min', note: 'Bone, joint and mobility concerns.' },
+        { id: 'xray', name: 'Digital X-ray', dept: 'Diagnostics', fee: 450, duration: '15 min', note: 'Single view with radiologist report.' },
+        { id: 'dental-consult', name: 'Dental consultation', dept: 'Dental', fee: 500, duration: '20 min', note: 'Exam and treatment plan; procedures quoted separately.' }
       ]
     }
   ];
 
+  const PHARMACIES = [
+    {
+      id: 'apollo-indiranagar', name: 'Apollo Pharmacy Indiranagar', area: 'Indiranagar',
+      address: 'No. 119, Ground Floor, 1st Stage, 10th Cross, Indiranagar, Bengaluru 560038',
+      coords: [12.9719, 77.6412], phone: '+91 80 4107 7184', hours: '9:00 AM – 11:00 PM, daily',
+      website: 'https://www.apollopharmacy.in/medical-stores/bangalore/apollo_pharmacy_indira_nagar_bangalore-15905', sourceName: 'Apollo Pharmacy'
+    },
+    {
+      id: 'medplus-jayanagar', name: 'MedPlus Jayanagar 4th T Block', area: 'Jayanagar',
+      address: '44, near Pai Vijay Hall, 33rd Cross, 11th Main, Jayanagar 4th T Block, Bengaluru 560041',
+      coords: [12.9308, 77.5838], phone: '+91 80 2296 0747', hours: 'Call to confirm timings',
+      website: 'https://www.medplusindia.com/', sourceName: 'MedPlus'
+    },
+    {
+      id: 'apollo-rajajinagar', name: 'Apollo Pharmacy Rajajinagar', area: 'Rajajinagar',
+      address: '#665, 19th Main, 21st Cross, 2nd Block, Rajajinagar, Bengaluru 560010',
+      coords: [12.9916, 77.5540], phone: '+91 80 2295 7425', hours: '9:00 AM – 11:00 PM, daily',
+      website: 'https://www.apollopharmacy.in/medical-stores/bangalore/apollo_pharmacy_rajaji_nagar-14684', sourceName: 'Apollo Pharmacy'
+    },
+    {
+      id: 'fortis-healthworld-rr-nagar', name: 'Fortis Healthworld, RR Nagar', area: 'RR Nagar',
+      address: 'A&B, 12th Cross Road, Ideal Homes Township, RR Nagar, Bengaluru 560098',
+      coords: [12.9272, 77.5180], phone: '+91 80 2295 6235', hours: 'Call to confirm timings',
+      website: 'https://www.fortishealthcare.com/', sourceName: 'Fortis Healthworld'
+    }
+  ];
+
   const QUEUE_SEED = {
-    'nova-indiranagar': { serving: 24, lastIssued: 28, avgMin: 6, servedToday: 23 },
-    'aster-koramangala': { serving: 18, lastIssued: 22, avgMin: 8, servedToday: 31 },
-    'meraki-hsr': { serving: 6, lastIssued: 8, avgMin: 4, servedToday: 14 },
-    'clearsight-jayanagar': { serving: 12, lastIssued: 14, avgMin: 6, servedToday: 19 },
-    'bloom-malleshwaram': { serving: 9, lastIssued: 12, avgMin: 7, servedToday: 17 },
-    'citycare-whitefield': { serving: 31, lastIssued: 32, avgMin: 5, servedToday: 46 },
-    'orthoone-ecity': { serving: 4, lastIssued: 8, avgMin: 7, servedToday: 11 },
-    'heartline-yelahanka': { serving: 17, lastIssued: 19, avgMin: 7, servedToday: 12 }
+    'manipal-indiranagar': { serving: 24, lastIssued: 28, avgMin: 6, servedToday: 23 },
+    'st-johns-koramangala': { serving: 11, lastIssued: 14, avgMin: 9, servedToday: 18 },
+    'narayana-hsr': { serving: 6, lastIssued: 8, avgMin: 5, servedToday: 14 },
+    'sagar-jayanagar': { serving: 17, lastIssued: 20, avgMin: 7, servedToday: 26 },
+    'manipal-malleshwaram': { serving: 9, lastIssued: 12, avgMin: 8, servedToday: 19 },
+    'fortis-rajajinagar': { serving: 4, lastIssued: 6, avgMin: 8, servedToday: 11 },
+    'sparsh-rr-nagar': { serving: 13, lastIssued: 16, avgMin: 7, servedToday: 21 },
+    'manipal-whitefield': { serving: 21, lastIssued: 24, avgMin: 6, servedToday: 33 },
+    'manipal-ecity': { serving: 3, lastIssued: 5, avgMin: 7, servedToday: 9 },
+    'sparsh-yelahanka': { serving: 7, lastIssued: 9, avgMin: 6, servedToday: 13 }
   };
 
-  const STORAGE_KEY = 'queueqr:v2';
+  const PRIMARY_CLINIC_ID = 'manipal-indiranagar';
+  const STORAGE_KEY = 'queueqr:v3';
   const CHANNEL_NAME = 'queueqr-sync';
   const channel = 'BroadcastChannel' in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+  // ---------- location helpers ----------
+  function currentLocation() {
+    return LOCATIONS.find((l) => l.name === state.location) || LOCATIONS.find((l) => l.name === 'Indiranagar') || LOCATIONS[0];
+  }
+
+  function haversineKm(from, to) {
+    const rad = (deg) => (deg * Math.PI) / 180;
+    const dLat = rad(to[0] - from[0]);
+    const dLon = rad(to[1] - from[1]);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(from[0])) * Math.cos(rad(to[0])) * Math.sin(dLon / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(a));
+  }
+
+  function facilityDistance(facility) {
+    if (state.location === 'All Bengaluru' || !facility.coords) return null;
+    return haversineKm(currentLocation().coords, facility.coords);
+  }
+
+  function formatDistance(km) {
+    if (km == null) return 'Bengaluru';
+    if (km < 1) return Math.max(100, Math.round((km * 1000) / 100) * 100) + ' m';
+    return km.toFixed(1) + ' km';
+  }
+
+  // Selected area first, plus facilities within ~6 km of its centre.
+  function inAreaScope(facility) {
+    if (state.location === 'All Bengaluru') return true;
+    if (facility.area === state.location) return true;
+    const km = facilityDistance(facility);
+    return km != null && km <= 6;
+  }
+
+  function areaLabel() {
+    return state.location === 'All Bengaluru' ? 'across Bengaluru' : 'near ' + state.location;
+  }
+
+  function areaRank(facility) {
+    if (state.location === 'All Bengaluru' || facility.area === state.location) return 0;
+    return 1;
+  }
+
+  function scopedPharmacies() {
+    return PHARMACIES.filter(inAreaScope).sort((a, b) => {
+      const rank = areaRank(a) - areaRank(b);
+      if (rank !== 0) return rank;
+      return (facilityDistance(a) ?? 0) - (facilityDistance(b) ?? 0);
+    });
+  }
+
+  const mapsLink = (facility, label = 'Directions', cls = 'map-link') =>
+    `<a class="${cls}" href="${mapsDirectionsUrl(facility.name, facility.address)}" target="_blank" rel="noopener">${icon('navigation')} ${label}</a>`;
+
+  const PUBLIC_DATA_NOTE = 'Hospital and pharmacy names, addresses, phone numbers and doctor listings come from public sources. Fees, ratings, availability, wait times and queue positions are simulated for this student prototype.';
+  const listingChip = (label = 'Public listing') => `<span class="listing-chip">${icon('info')} ${label}</span>`;
+  const sourceLink = (facility, cls = 'source-link') =>
+    `<a class="${cls}" href="${facility.website}" target="_blank" rel="noopener">${icon('external')} Source: ${esc(facility.sourceName)}</a>`;
+
+  function resultsHeading() {
+    const area = areaLabel();
+    const query = homeFilters.q.trim();
+    if (query) return `Results for \u201c${query}\u201d`;
+    if (homeFilters.dept !== 'All') return `${homeFilters.dept} ${area}`;
+    return `Hospitals & clinics ${area}`;
+  }
+
+  function locationCounts(name) {
+    const clinicCount = name === 'All Bengaluru' ? CLINICS.length : CLINICS.filter((c) => c.area === name).length;
+    const pharmacyCount = name === 'All Bengaluru' ? PHARMACIES.length : PHARMACIES.filter((p) => p.area === name).length;
+    return { clinics: clinicCount, pharmacies: pharmacyCount };
+  }
 
   // ---------- state ----------
   function getClinic(id) { return CLINICS.find((c) => c.id === id); }
   function getDepartment(name) { return DEPARTMENTS.find((d) => d.name === name); }
 
   function makeSeedBooking(token, patientName, serviceId, doctorId, minsAgo, ref) {
-    const clinic = getClinic('nova-indiranagar');
+    const clinic = getClinic(PRIMARY_CLINIC_ID);
     const service = clinic.services.find((s) => s.id === serviceId) || clinic.services[0];
     const doctor = clinic.doctors.find((d) => d.id === doctorId) || clinic.doctors[0];
     return {
@@ -255,22 +439,22 @@
       queues[c.id] = { ...QUEUE_SEED[c.id], paused: false, updatedAt: Date.now() };
     });
     const bookings = [
-      makeSeedBooking(25, 'Ananya Rao', 'gm-consult', 'kavya', 42, 'QQ-4K7P'),
-      makeSeedBooking(26, 'Vikram Shetty', 'skin-consult', 'arjun', 31, 'QQ-9M2C'),
-      makeSeedBooking(27, 'Meera Iyer', 'gm-consult', 'kavya', 19, 'QQ-6T8R'),
-      makeSeedBooking(28, 'Rahul Menon', 'child-consult', 'nisha', 8, 'QQ-2H5N')
+      makeSeedBooking(25, 'Ananya Rao', 'gm-consult', 'neha-mishra', 42, 'QQ-4K7P'),
+      makeSeedBooking(26, 'Vikram Shetty', 'urology-consult', 'sarat-dash', 31, 'QQ-9M2C'),
+      makeSeedBooking(27, 'Meera Iyer', 'rheum-consult', 'abhishek-patil', 19, 'QQ-6T8R'),
+      makeSeedBooking(28, 'Rahul Menon', 'id-consult', 'neha-mishra', 8, 'QQ-2H5N')
     ];
-    const nova = getClinic('nova-indiranagar');
+    const primary = getClinic(PRIMARY_CLINIC_ID);
     const today = todayISO();
     const seedSlots = [
-      { id: 'seed-slot-1', ref: 'QQ-7K2M', name: 'Ritika Shah', serviceId: 'gm-consult', doctorId: 'kavya', time: '10:30 AM' },
-      { id: 'seed-slot-2', ref: 'QQ-3P9D', name: 'Karan Gupta', serviceId: 'skin-consult', doctorId: 'arjun', time: '4:30 PM' }
+      { id: 'seed-slot-1', ref: 'QQ-7K2M', name: 'Ritika Shah', serviceId: 'gm-consult', doctorId: 'neha-mishra', time: '10:30 AM' },
+      { id: 'seed-slot-2', ref: 'QQ-3P9D', name: 'Karan Gupta', serviceId: 'urology-consult', doctorId: 'sarat-dash', time: '4:30 PM' }
     ];
     seedSlots.forEach((slot) => {
-      const service = nova.services.find((s) => s.id === slot.serviceId);
-      const doctor = nova.doctors.find((d) => d.id === slot.doctorId);
+      const service = primary.services.find((s) => s.id === slot.serviceId);
+      const doctor = primary.doctors.find((d) => d.id === slot.doctorId);
       bookings.push({
-        id: slot.id, ref: slot.ref, clinicId: nova.id, clinicName: nova.name, area: nova.area,
+        id: slot.id, ref: slot.ref, clinicId: primary.id, clinicName: primary.name, area: primary.area,
         serviceId: service.id, serviceName: service.name, doctorId: doctor.id, doctorName: doctor.name,
         mode: 'slot', token: null, tokenLabel: null, fee: service.fee,
         patientName: slot.name, phone: '', createdAt: Date.now() - 86400000,
@@ -278,7 +462,7 @@
         source: 'online', slotDate: today, slotTime: slot.time
       });
     });
-    return { version: 2, profile: { name: '', phone: '' }, queues, bookings };
+    return { version: 3, location: 'Indiranagar', profile: { name: '', phone: '' }, queues, bookings };
   }
 
   function loadState() {
@@ -286,7 +470,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.version === 2 && parsed.queues && Array.isArray(parsed.bookings)) {
+        if (parsed && parsed.version === 3 && parsed.queues && Array.isArray(parsed.bookings)) {
           CLINICS.forEach((c) => {
             if (!parsed.queues[c.id]) parsed.queues[c.id] = { ...QUEUE_SEED[c.id], paused: false, updatedAt: Date.now() };
             const q = parsed.queues[c.id];
@@ -295,6 +479,7 @@
             if (!q.updatedAt) q.updatedAt = Date.now();
           });
           if (!parsed.profile) parsed.profile = { name: '', phone: '' };
+          if (!LOCATIONS.some((l) => l.name === parsed.location)) parsed.location = 'Indiranagar';
           return parsed;
         }
       }
@@ -383,9 +568,9 @@
           <a class="nav-link" href="#/provider">For clinics</a>
         </nav>
         <div class="header-actions">
-          <span class="location-pill">${icon('map-pin')} Indiranagar, Bengaluru</span>
+          <button class="location-pill" type="button" data-action="open-location" aria-label="Change area. Current area: ${esc(state.location)}">${icon('map-pin')}<span class="loc-label">${esc(state.location)}</span>${icon('chevron-down', 'loc-caret')}</button>
           <a class="visits-link" href="#/visits">${icon('calendar')}<span class="label">My visits</span>${count ? `<span class="visits-count">${count}</span>` : ''}</a>
-          <a class="btn btn-primary" href="#/provider">Clinic login</a>
+          <a class="btn btn-primary" href="#/provider">Clinic dashboard</a>
         </div>
       </div>
     </header>`;
@@ -414,15 +599,15 @@
           </div>
           <div class="footer-col">
             <h4>Prototype</h4>
-            <button type="button" data-action="info" data-message="QueueQR is a student project prototype. All clinics, doctors and bookings are demo data.">About this demo</button>
+            <button type="button" data-action="info" data-message="QueueQR is a student prototype. Hospital and pharmacy names, addresses and doctor listings come from public sources. Fees, ratings, waits and bookings are simulated.">About this demo</button>
             <button type="button" data-action="info" data-message="Demo data stays in this browser's local storage. No personal information is sent anywhere.">Privacy note</button>
             <button type="button" data-action="reset-demo">Reset demo data</button>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>${icon('shield', 'icon-sm')} Demo prototype · not for real medical bookings</span>
-          <span><span class="live-dot"></span> Live queue engine running locally</span>
-          <span>© ${new Date().getFullYear()} QueueQR · CSE AIML project</span>
+          <span>${icon('info', 'icon-sm')} Public facility data · simulated demo queues</span>
+          <span><span class="live-dot"></span> Demo queue engine running locally</span>
+          <span>© ${new Date().getFullYear()} QueueQR · Student prototype</span>
         </div>
       </div>
     </footer>`;
@@ -439,7 +624,8 @@
   let flash = null;
 
   function filteredClinics() {
-    let list = CLINICS.slice();
+    const dist = (c) => facilityDistance(c) ?? Number.POSITIVE_INFINITY;
+    let list = CLINICS.filter(inAreaScope);
     const query = homeFilters.q.trim().toLowerCase();
     if (query) {
       list = list.filter((c) => [c.name, c.area, c.type, ...c.departments, ...c.tags, ...c.doctors.map((d) => d.name)]
@@ -452,21 +638,22 @@
       const w = queueWait(c.id);
       return !w.paused && w.minutes < 20;
     });
-    if (homeFilters.sort === 'distance') list.sort((a, b) => a.distance - b.distance);
-    else if (homeFilters.sort === 'fee') list.sort((a, b) => a.fee - b.fee);
-    else if (homeFilters.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+    if (homeFilters.sort === 'distance') list.sort((a, b) => dist(a) - dist(b));
+    else if (homeFilters.sort === 'fee') list.sort((a, b) => a.fee - b.fee || dist(a) - dist(b));
+    else if (homeFilters.sort === 'rating') list.sort((a, b) => b.rating - a.rating || dist(a) - dist(b));
     else if (homeFilters.sort === 'wait') list.sort((a, b) => queueWait(a.id).minutes - queueWait(b.id).minutes);
-    else list.sort((a, b) => (b.rating - b.distance * 0.15) - (a.rating - a.distance * 0.15) || b.reviews - a.reviews);
+    else list.sort((a, b) => areaRank(a) - areaRank(b) || dist(a) - dist(b) || b.rating - a.rating || b.reviews - a.reviews);
     return list;
   }
 
   function departmentCount(name) {
-    return CLINICS.filter((c) => c.departments.includes(name)).length;
+    return CLINICS.filter((c) => c.departments.includes(name) && inAreaScope(c)).length;
   }
 
   function heroPreviewHTML() {
     const myBooking = state.bookings.find((b) => b.mine && b.mode === 'queue' && liveStatus(b) === 'waiting');
-    const clinic = myBooking ? getClinic(myBooking.clinicId) : getClinic('nova-indiranagar');
+    const fallback = CLINICS.filter(inAreaScope)[0] || getClinic(PRIMARY_CLINIC_ID);
+    const clinic = myBooking ? getClinic(myBooking.clinicId) : fallback;
     const q = getQueue(clinic.id);
     const token = myBooking ? myBooking.token : q.lastIssued + 1;
     const tokenLabel = clinic.prefix + '-' + token;
@@ -512,13 +699,13 @@
           <p class="hero-sub">Find hospitals, clinics and specialists across Bengaluru. Join the live queue, then track your turn from home — no crowded waiting rooms.</p>
           <form class="hero-search" data-form="hero-search" role="search">
             <div class="search-field">${icon('search')}<input type="search" name="q" value="${esc(homeFilters.q)}" placeholder="Specialty, clinic or doctor" aria-label="Search clinics and doctors" autocomplete="off"></div>
-            <span class="search-loc">${icon('map-pin')} Indiranagar</span>
+            <button class="search-loc" type="button" data-action="open-location" aria-label="Change area. Current area: ${esc(state.location)}">${icon('map-pin')} ${esc(state.location)} ${icon('chevron-down', 'loc-caret')}</button>
             <button class="btn btn-primary" type="submit">Search</button>
           </form>
           <div class="hero-quick"><span>Popular:</span><button type="button" data-action="quick-search" data-q="General Medicine">General Medicine</button><button type="button" data-action="quick-search" data-q="Dental">Dental</button><button type="button" data-action="quick-search" data-q="Diagnostics">Diagnostics</button></div>
           <div class="hero-trust">
-            <span>${icon('shield')} Verified clinics</span>
-            <span>${icon('clock')} Live wait times</span>
+            <span>${icon('building')} Public facility listings</span>
+            <span>${icon('clock')} Demo live queues</span>
             <span>${icon('bell')} Turn reminders</span>
           </div>
         </div>
@@ -527,10 +714,10 @@
     </div></div>
     <div class="container">
       <div class="trust-strip" aria-label="Platform highlights">
-        <span>${icon('building')} 8 partner clinics across Bengaluru</span><span class="divider"></span>
-        <span>${icon('stethoscope')} 8 care specialties</span><span class="divider"></span>
-        <span>${icon('users')} Live queue positions</span><span class="divider"></span>
-        <span>${icon('qr')} Scan to track</span>
+        <span>${icon('building')} ${CLINICS.length} hospitals &amp; clinics</span><span class="divider"></span>
+        <span>${icon('pill')} ${PHARMACIES.length} listed medical shops</span><span class="divider"></span>
+        <span>${icon('stethoscope')} ${DEPARTMENTS.length} care specialties</span><span class="divider"></span>
+        <span>${icon('qr')} Demo queues &amp; QR tracking</span>
       </div>
       <section class="section" id="specialties">
         <div class="section-head">
@@ -541,7 +728,7 @@
       </section>
       <section class="section section-tight" id="providers">
         <div class="results-head">
-          <div><span class="eyebrow muted">Near you</span><h2 id="results-title">Clinics near Indiranagar</h2><p id="results-count"></p></div>
+          <div><span class="eyebrow muted">Near you</span><h2 id="results-title">Hospitals &amp; clinics ${areaLabel()}</h2><p id="results-count"></p></div>
           <span class="pill pill-green">${icon('navigation')} Sorted for your area</span>
         </div>
         <div class="results-tools" id="results-tools">
@@ -559,7 +746,15 @@
             </select>
           </label>
         </div>
+        <p class="demo-disclaimer">${icon('info')}<span><strong>Public listing data:</strong> hospital names, addresses, phone numbers and doctor names come from public sources. Fees, ratings, availability, wait times and queue positions are <strong>simulated demo data</strong>.</span></p>
         <div class="provider-grid" id="provider-grid"></div>
+      </section>
+      <section class="section section-tight" id="pharmacies">
+        <div class="results-head">
+          <div><span class="eyebrow muted">Medical shops</span><h2 id="pharmacy-title">Pharmacies ${areaLabel()}</h2><p id="pharmacy-count"></p></div>
+          <span class="pill">${icon('pill')} Public listing</span>
+        </div>
+        <div class="pharmacy-grid" id="pharmacy-grid"></div>
       </section>
       <section class="section-tight">
         <div class="how-band" id="how-it-works">
@@ -583,55 +778,90 @@
     const waitText = w.paused ? 'Paused' : (w.minutes <= 4 ? '<5 min wait' : '~' + w.minutes + ' min wait');
     const tags = c.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join('');
     const extra = c.tags.length > 2 ? `<span class="more">+${c.tags.length - 2}</span>` : '';
+    const distance = formatDistance(facilityDistance(c));
     return `<article class="clinic-card" style="--accent:${c.accent};--soft:${c.soft}">
       <div class="clinic-art">
         <span class="clinic-type">${esc(c.type)}</span>
-        <span class="clinic-wait">${icon(w.paused ? 'pause' : 'clock')} ${waitText}</span>
+        <span class="clinic-wait" title="Simulated demo queue">${icon(w.paused ? 'pause' : 'clock')} ${waitText}</span>
         <span class="clinic-monogram">${esc(c.monogram)}</span>
       </div>
       <div class="clinic-body">
         <div class="clinic-title-row">
           <a class="clinic-title" href="#/clinic/${c.id}">${esc(c.name)}</a>
-          <span class="verified" title="Verified provider">${icon('shield')}</span>
+          <span class="listing-chip compact" title="Facility details from a public listing">${icon('info')} Public</span>
         </div>
         <div class="clinic-meta">
-          <span class="rating">${icon('star', 'icon-fill')} ${c.rating.toFixed(1)}</span>
-          <span>(${c.reviews})</span><span class="dot"></span>
-          <span>${esc(c.area)}</span><span class="dot"></span><span>${c.distance} km</span>
+          <span class="rating" title="Simulated demo rating">${icon('star', 'icon-fill')} ${c.rating.toFixed(1)}</span>
+          <span class="muted-note">(demo)</span><span class="dot"></span>
+          <span>${esc(c.area)}</span><span class="dot"></span><span>${distance}</span>
         </div>
         <div class="clinic-tags">${tags}${extra}</div>
         <div class="clinic-foot">
-          <div class="clinic-fee">From <strong>${money(c.fee)}</strong><span class="clinic-next">${icon('calendar')} Next ${esc(c.doctors[0].next.replace('Today, ', ''))}</span></div>
-          <a class="clinic-cta" href="#/clinic/${c.id}" aria-label="View ${esc(c.name)}">${icon('arrow-right')}</a>
+          <div class="clinic-fee">Demo fee from <strong>${money(c.fee)}</strong><span class="clinic-next">${icon('calendar')} Demo slot ${esc(c.doctors[0].next.replace('Today, ', ''))}</span></div>
+          <div class="clinic-ends">
+            ${mapsLink(c, 'Map', 'map-chip')}
+            <a class="clinic-cta" href="#/clinic/${c.id}" aria-label="View ${esc(c.name)}">${icon('arrow-right')}</a>
+          </div>
         </div>
       </div>
     </article>`;
   }
 
   function emptyResultsHTML() {
-    return `<div class="empty-state"><span class="empty-icon">${icon('search')}</span><h3>No clinics match those filters</h3><p>Try another specialty or clear the filters to see all partner clinics.</p><button class="btn btn-primary" type="button" data-action="clear-filters">Clear filters</button></div>`;
+    return `<div class="empty-state"><span class="empty-icon">${icon('search')}</span><h3>No clinics match those filters</h3><p>Try another specialty or clear the filters to see all listed clinics.</p><button class="btn btn-primary" type="button" data-action="clear-filters">Clear filters</button></div>`;
+  }
+
+  function pharmacyCardHTML(p) {
+    const distance = formatDistance(facilityDistance(p));
+    return `<article class="pharmacy-card">
+      <div class="pharmacy-art"><span class="pharmacy-icon">${icon('pill')}</span>${listingChip('Public listing')}</div>
+      <div class="pharmacy-body">
+        <h3>${esc(p.name)}</h3>
+        <p class="pharmacy-address">${icon('map-pin')} <span>${esc(p.address)}</span></p>
+        <div class="pharmacy-facts">
+          <span>${icon('navigation')} ${distance}</span>
+          <span>${icon('clock')} ${esc(p.hours)}</span>
+        </div>
+        <div class="pharmacy-actions">
+          <a href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}">${icon('phone')} Call</a>
+          ${mapsLink(p, 'Directions', 'map-link')}
+          ${sourceLink(p)}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function refreshPharmacyArea() {
+    const grid = $('#pharmacy-grid');
+    if (!grid) return;
+    const list = scopedPharmacies();
+    grid.innerHTML = list.length
+      ? list.map(pharmacyCardHTML).join('')
+      : `<div class="empty-state"><span class="empty-icon">${icon('pill')}</span><h3>No listed pharmacies in this area</h3><p>Choose another area or show all of Bengaluru.</p><button class="btn btn-primary" type="button" data-action="open-location">Change area</button></div>`;
+    const count = $('#pharmacy-count');
+    if (count) count.textContent = `${list.length} listed medical ${list.length === 1 ? 'shop' : 'shops'} · phone and timings from public listings`;
+    const title = $('#pharmacy-title');
+    if (title) title.textContent = `Pharmacies ${areaLabel()}`;
   }
 
   function refreshProviderArea() {
     const grid = $('#provider-grid');
-    if (!grid) return;
-    const list = filteredClinics();
-    grid.innerHTML = list.length ? list.map(clinicCardHTML).join('') : emptyResultsHTML();
-    const count = $('#results-count');
-    if (count) count.textContent = `${list.length} ${list.length === 1 ? 'clinic' : 'clinics'} · live queue · ${homeFilters.dept === 'All' ? 'all specialties' : homeFilters.dept}`;
-    const title = $('#results-title');
-    if (title) {
-      if (homeFilters.q.trim()) title.textContent = `Results for “${homeFilters.q.trim()}”`;
-      else if (homeFilters.dept !== 'All') title.textContent = `${homeFilters.dept} clinics near Indiranagar`;
-      else title.textContent = 'Clinics near Indiranagar';
+    if (grid) {
+      const list = filteredClinics();
+      grid.innerHTML = list.length ? list.map(clinicCardHTML).join('') : emptyResultsHTML();
+      const count = $('#results-count');
+      if (count) count.textContent = `${list.length} ${list.length === 1 ? 'clinic' : 'clinics'} · demo live queue · ${homeFilters.dept === 'All' ? 'all specialties' : homeFilters.dept}`;
+      const title = $('#results-title');
+      if (title) title.textContent = resultsHeading();
+      $$('[data-action="toggle-filter"]').forEach((chip) => {
+        const key = chip.dataset.filter;
+        chip.setAttribute('aria-pressed', String(Boolean(homeFilters[key])));
+      });
+      const allChip = $('[data-chip-dept]');
+      if (allChip) allChip.setAttribute('aria-pressed', String(homeFilters.dept === 'All'));
+      $$('[data-dept-tile]').forEach((tile) => tile.classList.toggle('active', tile.dataset.deptTile === homeFilters.dept));
     }
-    $$('[data-action="toggle-filter"]').forEach((chip) => {
-      const key = chip.dataset.filter;
-      chip.setAttribute('aria-pressed', String(Boolean(homeFilters[key])));
-    });
-    const allChip = $('[data-chip-dept]');
-    if (allChip) allChip.setAttribute('aria-pressed', String(homeFilters.dept === 'All'));
-    $$('[data-dept-tile]').forEach((tile) => tile.classList.toggle('active', tile.dataset.deptTile === homeFilters.dept));
+    refreshPharmacyArea();
   }
 
   // ---------- clinic detail ----------
@@ -641,69 +871,118 @@
     document.title = `${c.name} — QueueQR`;
     const q = getQueue(c.id);
     const w = queueWait(c.id);
+    const dist = facilityDistance(c);
+    const distanceLabel = dist == null ? 'Bengaluru' : formatDistance(dist) + ' away';
     const tags = c.departments.map((d) => `<span class="pill pill-teal">${esc(d)}</span>`).join('');
     const doctors = c.doctors.map((d, i) => `<div class="doctor-row">
       <span class="avatar ${d.tone || (i % 2 ? 'blue' : '')}">${esc(d.initials)}</span>
-      <div class="doctor-info"><strong>${esc(d.name)}</strong><span>${esc(d.qualification)} · ${d.experience} yrs</span><span>${esc(d.languages.join(', '))}</span></div>
-      <div class="doctor-slot"><small>Next available</small><strong>${esc(d.next)}</strong><button class="btn btn-outline btn-sm" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="slot" data-doctor="${d.id}">Book slot</button></div>
+      <div class="doctor-info"><strong>${esc(d.name)}</strong><span>${esc(d.qualification)}</span><span>${esc(d.dept)} · public listing</span></div>
+      <div class="doctor-slot"><small>Demo slot</small><strong>${esc(d.next)}</strong><button class="btn btn-outline btn-sm" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="slot" data-doctor="${d.id}">Book slot</button></div>
     </div>`).join('');
     const services = c.services.map((s) => `<div class="service-row"><div><strong>${esc(s.name)}</strong><small>${esc(s.dept)} · ${esc(s.duration)}</small></div><div class="service-fee">${money(s.fee)}<small>${esc(s.note || '')}</small></div></div>`).join('');
-    const amenities = c.amenities.map((a) => `<div class="amenity">${icon('check-circle')} ${esc(a)}</div>`).join('');
+    const highlights = c.tags.map((tag) => `<div class="amenity">${icon('check-circle')} ${esc(tag)}</div>`).join('');
+    const mapsButton = mapsLink(c, 'Directions', 'btn btn-outline btn-sm');
 
     return pageShell(`<div class="container page">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#/">Find care</a>${icon('chevron-right')}<span>${esc(c.area)}</span>${icon('chevron-right')}<span>${esc(c.name)}</span></nav>
       <section class="clinic-hero">
         <div class="clinic-hero-logo" style="--accent:${c.accent};--soft:${c.soft}">${esc(c.monogram)}</div>
         <div class="clinic-hero-info">
-          <h1>${esc(c.name)} <span class="verified">${icon('shield')}</span></h1>
-          <div class="meta"><span class="rating">${icon('star', 'icon-fill')} ${c.rating.toFixed(1)}</span><span>(${c.reviews} reviews)</span><span class="dot"></span><span>${esc(c.type)}</span><span class="dot"></span><span>${esc(c.address)}</span><span class="dot"></span><span>${c.distance} km away</span></div>
+          <h1>${esc(c.name)} ${listingChip()}</h1>
+          <div class="meta"><span class="rating" title="Simulated demo rating">${icon('star', 'icon-fill')} ${c.rating.toFixed(1)} <span class="muted-note">(demo rating)</span></span><span class="dot"></span><span>${esc(c.type)}</span><span class="dot"></span><span>${esc(c.address)}</span><span class="dot"></span><span>${distanceLabel}</span></div>
           <div class="tags">${tags}</div>
         </div>
         <div class="clinic-hero-actions">
           <span class="open-state ${c.open ? '' : 'closed'}"><span class="live-dot"></span>${c.open ? 'Open now' : 'Closed'} · ${esc(c.hours)}</span>
-          <a class="btn btn-outline btn-sm" href="tel:${esc(c.phone.replace(/\s/g, ''))}">${icon('phone')} ${esc(c.phone)}</a>
+          <a class="btn btn-outline btn-sm" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${icon('phone')} ${esc(c.phone)}</a>
+          ${mapsButton}
         </div>
       </section>
+      <div class="listing-note info-note">${icon('info')}<span><strong>Public listing.</strong> Facility name, address, phone, specialities and doctor details are from ${esc(c.sourceName)}. <a class="inline-source" href="${c.website}" target="_blank" rel="noopener">View public source</a>. Fees, ratings, availability and queue positions are <strong>simulated demo data</strong>.</span></div>
       <div class="detail-grid">
         <div class="detail-main">
           <section class="panel">
-            <div class="panel-head"><h2>About the clinic</h2><span class="pill pill-green">${icon('shield')} Verified partner</span></div>
+            <div class="panel-head"><h2>About the facility</h2>${listingChip()}</div>
             <p class="lead">${esc(c.about)}</p>
-            <div class="amenity-grid" style="margin-top:18px">${amenities}</div>
+            <div class="amenity-grid" style="margin-top:18px">${highlights}</div>
           </section>
           <section class="panel" id="doctors">
-            <div class="panel-head"><h2>Doctors &amp; specialists</h2><span class="pill">${c.doctors.length} available</span></div>
+            <div class="panel-head"><h2>Doctors &amp; specialists</h2><span class="pill">${c.doctors.length} publicly listed</span></div>
             <div class="doctor-list">${doctors}</div>
+            <p class="panel-footnote">Names and qualifications are taken from public hospital listings. Demo slots do not represent real availability.</p>
           </section>
           <section class="panel" id="services">
-            <div class="panel-head"><h2>Services &amp; fees</h2><span class="pill">Pay at clinic</span></div>
+            <div class="panel-head"><h2>Services &amp; fees</h2><span class="pill">Simulated demo fees</span></div>
             <div class="service-list">${services}</div>
+            <p class="panel-footnote">Fees are illustrative and are not quotations. Confirm current charges directly with the facility.</p>
           </section>
           <section class="panel">
             <div class="panel-head"><h2>Good to know</h2></div>
-            <div class="info-note">${icon('info')}<span>This is a demo listing. Fees, doctors and availability are illustrative. In a live product, verified clinics would manage this information from their dashboard.</span></div>
+            <div class="info-note">${icon('info')}<span>${PUBLIC_DATA_NOTE}</span></div>
+            <p class="source-row">${sourceLink(c)} ${mapsLink(c, 'Open in Google Maps', 'inline-map-link')}</p>
           </section>
         </div>
         <aside>
           <div class="booking-card">
-            <div class="fee-line"><div><small>Consultation from</small><strong>${money(c.fee)}</strong><span>Pay at the clinic</span></div><span class="pill ${c.open ? 'pill-green' : ''}">${c.open ? 'Open now' : 'Closed'}</span></div>
+            <div class="fee-line"><div><small>Simulated fee from</small><strong>${money(c.fee)}</strong><span>Pay at the clinic</span></div><span class="pill ${c.open ? 'pill-green' : ''}">${c.open ? 'Open now' : 'Closed'}</span></div>
             <h3 style="margin-top:14px">Book your visit</h3>
-            <p>Join the live queue from anywhere, or reserve a fixed appointment slot.</p>
+            <p>Join the demo live queue from anywhere, or reserve a simulated appointment slot.</p>
             <div class="queue-mini">
-              <div class="queue-mini-top"><span><span class="live-dot"></span> Live queue</span><span style="color:var(--muted-2);font-size:9px">Updated just now</span></div>
+              <div class="queue-mini-top"><span><span class="live-dot"></span> Demo live queue</span><span style="color:var(--muted-2);font-size:9px">Updated just now</span></div>
               <div class="queue-mini-main">
                 <div><small>Now serving</small><strong>${c.prefix}-${q.serving}</strong><small>${w.paused ? 'Queue paused by clinic' : w.ahead + ' people in queue'}</small></div>
                 <div class="wait"><small>Estimated wait</small><strong>${w.paused ? 'Paused' : (w.minutes <= 4 ? 'Any moment' : '~' + w.minutes + ' min')}</strong></div>
               </div>
             </div>
-            <button class="btn btn-primary btn-block" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="queue">${icon('users')} Join live queue</button>
+            <button class="btn btn-primary btn-block" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="queue">${icon('users')} Join demo queue</button>
             <div class="divider-text">or book a slot</div>
             <button class="btn btn-light btn-block" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="slot">${icon('calendar')} Choose a time</button>
             <div class="fine">${icon('shield')} No payment now · free cancellation</div>
+            <div class="fine fine-muted">${icon('info')} Public facility details · demo fees, slots and queue</div>
           </div>
         </aside>
       </div>
     </div>`, `${c.name} — QueueQR`);
+  }
+
+  // ---------- location picker ----------
+  function openLocationModal() {
+    const options = LOCATIONS.map((l) => {
+      const counts = locationCounts(l.name);
+      const active = l.name === state.location;
+      const bits = [];
+      if (counts.clinics) bits.push(`${counts.clinics} care ${counts.clinics === 1 ? 'listing' : 'listings'}`);
+      if (counts.pharmacies) bits.push(`${counts.pharmacies} ${counts.pharmacies === 1 ? 'pharmacy' : 'pharmacies'}`);
+      return `<button class="location-option ${active ? 'active' : ''}" type="button" data-action="pick-location" data-location="${esc(l.name)}" data-detail="${esc(l.detail)}">
+        <span class="location-icon">${icon(l.name === 'All Bengaluru' ? 'grid' : 'map-pin')}</span>
+        <span class="location-copy"><strong>${esc(l.name)}</strong><small>${esc(l.detail)}</small></span>
+        <span class="location-count">${bits.length ? bits.join(' · ') : 'No listed facilities yet'}</span>
+        ${active ? `<span class="location-check">${icon('check')}</span>` : ''}
+      </button>`;
+    }).join('');
+
+    $('#modal-root').innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop">
+      <div class="modal location-modal" role="dialog" aria-modal="true" aria-labelledby="location-title">
+        <div class="modal-head">
+          <div><div class="modal-kicker">Change area</div><h2 id="location-title">Where are you looking for care?</h2><p>Pick an area to see hospitals and pharmacies nearby. Distance is measured from the area centre.</p></div>
+          <button class="modal-close" type="button" data-action="close-modal" aria-label="Close area picker">${icon('x')}</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="location-search">Search areas</label>
+            <input id="location-search" type="search" placeholder="Indiranagar, Jayanagar, RR Nagar…" autocomplete="off">
+          </div>
+          <div class="location-grid">${options}</div>
+          <p class="location-empty" id="location-empty" hidden>No areas match that search.</p>
+          <p class="modal-note">Public facility listings only. Queue positions, fees, ratings and appointment slots are simulated demo data.</p>
+        </div>
+      </div>
+    </div>`;
+    document.body.classList.add('modal-open');
+    setTimeout(() => {
+      const input = $('#location-search');
+      if (input) input.focus({ preventScroll: true });
+    }, 80);
   }
 
   // ---------- booking modal ----------
@@ -763,7 +1042,7 @@
     $('#modal-root').innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop">
       <form class="modal" id="booking-form" data-form="booking" role="dialog" aria-modal="true" aria-labelledby="booking-title">
         <div class="modal-head">
-          <div><div class="modal-kicker">Book a visit</div><h2 id="booking-title">${esc(clinic.name)}</h2><p>${esc(clinic.type)} · ${esc(clinic.area)} · ${clinic.distance} km</p></div>
+          <div><div class="modal-kicker">Book a demo visit</div><h2 id="booking-title">${esc(clinic.name)}</h2><p>${esc(clinic.type)} · ${esc(clinic.area)} · ${formatDistance(facilityDistance(clinic))}</p></div>
           <button class="modal-close" type="button" data-action="close-modal" aria-label="Close booking">${icon('x')}</button>
         </div>
         <div class="modal-body">
@@ -786,7 +1065,7 @@
           </div>
           ${preview}
           <div class="error-text" id="booking-error" role="alert"></div>
-          <p class="modal-note">Demo booking · no payment is taken and no SMS is sent.</p>
+          <p class="modal-note">Demo booking · facility details are from a public listing; fees, tokens and slots are simulated. No payment is taken and no SMS is sent.</p>
         </div>
         <div class="modal-foot">
           <button class="btn btn-light" type="button" data-action="close-modal">Cancel</button>
@@ -908,7 +1187,7 @@
                 <div class="visit-fact"><span>Clinic</span><strong>${esc(c.short)}</strong></div>
                 <div class="visit-fact"><span>Booking ref</span><strong>${esc(b.ref)}</strong></div>
               </div>
-              <div class="info-note">${icon('phone')}<span>${esc(c.address)}<br><a href="tel:${esc(c.phone.replace(/\s/g, ''))}" style="font-weight:700;color:var(--green-800)">${esc(c.phone)}</a></span></div>
+              <div class="info-note">${icon('phone')}<span>${esc(c.address)}<br><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}" style="font-weight:700;color:var(--green-800)">${esc(c.phone)}</a> · ${mapsLink(c, 'Directions', 'inline-map-link')}</span></div>
             </div>
             <div class="qr-card"><h3>Clinic queue</h3><p>Scan to see the current live status</p><div class="qr-box js-qr" data-qr="${esc(pageUrl('#/clinic/' + c.id))}"></div><span class="qr-link">${icon('qr')} Share this clinic</span></div>
           </div>
@@ -962,7 +1241,7 @@
               <div class="visit-fact"><span>Doctor</span><strong>${esc(b.doctorName)}</strong></div>
               <div class="visit-fact"><span>Fee</span><strong>${money(b.fee)} at clinic</strong></div>
             </div>
-            <div class="info-note">${icon('map-pin')}<span>${esc(c.address)}<br><a href="tel:${esc(c.phone.replace(/\s/g, ''))}" style="font-weight:700;color:var(--green-800)">${esc(c.phone)}</a></span></div>
+            <div class="info-note">${icon('map-pin')}<span>${esc(c.address)}<br><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}" style="font-weight:700;color:var(--green-800)">${esc(c.phone)}</a> · ${mapsLink(c, 'Directions', 'inline-map-link')}</span></div>
             <div class="queue-actions">
               <button class="btn btn-outline btn-sm" type="button" data-action="cancel-booking" data-id="${b.id}">Cancel token</button>
               <a class="btn btn-ghost btn-sm" href="#/clinic/${c.id}">Clinic details ${icon('arrow-right')}</a>
@@ -976,9 +1255,9 @@
             ${b.remind ? `<div style="margin-top:11px"><span class="pill ${ahead <= 3 ? 'pill-green' : 'pill-gold'}">${icon(ahead <= 3 ? 'bell' : 'clock')} ${ahead <= 3 ? 'Reminder triggered' : 'Armed · 3rd in line'}</span></div>` : ''}
           </div>
           <div class="panel" style="padding:17px 19px">
-            <div class="amenity" style="margin-bottom:8px">${icon('shield')} Verified clinic</div>
-            <div class="amenity" style="margin-bottom:8px">${icon('wallet')} Pay at the front desk</div>
-            <div class="amenity">${icon('info')} Demo token · not a real booking</div>
+            <div class="amenity" style="margin-bottom:8px">${icon('building')} Public facility listing</div>
+            <div class="amenity" style="margin-bottom:8px">${icon('wallet')} Demo fee · pay at the front desk</div>
+            <div class="amenity">${icon('info')} Demo token · queue is simulated</div>
           </div>
         </aside>
       </div>
@@ -1049,7 +1328,7 @@
 
   function renderDashboard() {
     document.title = 'Clinic dashboard — QueueQR';
-    const clinic = getClinic('nova-indiranagar');
+    const clinic = getClinic(PRIMARY_CLINIC_ID);
     const q = getQueue(clinic.id);
     const queueBookings = state.bookings
       .filter((b) => b.clinicId === clinic.id && b.mode === 'queue')
@@ -1089,13 +1368,13 @@
           <button type="button" data-action="scroll-to" data-target="dash-settings">${icon('settings')} Settings</button>
         </nav>
         <div class="dash-sidefoot">
-          <div class="dash-user"><span class="avatar">KR</span><div><strong>Dr. Kavya Reddy</strong><span>Clinic admin</span></div></div>
+          <div class="dash-user"><span class="avatar">FD</span><div><strong>Front desk</strong><span>Clinic admin · demo</span></div></div>
           <a class="patient-view-link" href="#/">${icon('logout')}<span>Patient view</span></a>
         </div>
       </aside>
       <div class="dash-main">
         <div id="dash-overview" class="dash-top">
-          <div><span class="eyebrow muted">Clinic dashboard</span><h1>Today at ${esc(clinic.short)}</h1><p>${todayLabel()} · ${esc(clinic.address)}</p></div>
+          <div><span class="eyebrow muted">Clinic dashboard</span><h1>Today at ${esc(clinic.short)}</h1><p>${todayLabel()} · ${esc(clinic.address)} · public listing · demo queue</p></div>
           <div class="dash-top-actions">
             <button class="btn btn-light" type="button" data-action="open-walkin">${icon('plus')} Add walk-in</button>
             <a class="btn btn-primary" href="#/">${icon('user')} Patient view</a>
@@ -1156,7 +1435,7 @@
   }
 
   function openWalkin() {
-    const clinic = getClinic('nova-indiranagar');
+    const clinic = getClinic(PRIMARY_CLINIC_ID);
     walkinDraft = { clinicId: clinic.id, serviceId: clinic.services[0].id, doctorId: clinic.doctors[0].id, name: '', phone: '' };
     renderWalkinModal();
   }
@@ -1344,7 +1623,8 @@
     } else {
       location.hash = '#/';
     }
-    toast('Demo data reset. Nova Health queue is back to N-24.');
+    const clinic = getClinic(PRIMARY_CLINIC_ID);
+    toast(`Demo data reset. ${clinic.short} is back to ${clinic.prefix}-${QUEUE_SEED[PRIMARY_CLINIC_ID].serving}.`);
   }
 
   // ---------- toasts, QR & router ----------
@@ -1509,6 +1789,18 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         break;
       }
+      case 'open-location': openLocationModal(); break;
+      case 'pick-location': {
+        const next = el.dataset.location;
+        if (LOCATIONS.some((l) => l.name === next)) {
+          state.location = next;
+          persist();
+          closeModal();
+          renderCurrent();
+          toast(next === 'All Bengaluru' ? 'Showing all listed facilities across Bengaluru.' : `Showing care near ${next}.`);
+        }
+        break;
+      }
       case 'open-booking': {
         openBooking(el.dataset.clinic, el.dataset.mode || 'queue', { doctorId: el.dataset.doctor || null });
         break;
@@ -1540,9 +1832,9 @@
       case 'call-next': callNextPatient(el.dataset.clinic); break;
       case 'call-token': callSpecificToken(el.dataset.clinic, Number(el.dataset.token)); break;
       case 'no-show': markNoShow(el.dataset.clinic); break;
-      case 'toggle-pause': togglePause(el.dataset.clinic || 'nova-indiranagar'); break;
-      case 'avg-down': changeAvg('nova-indiranagar', -1); break;
-      case 'avg-up': changeAvg('nova-indiranagar', 1); break;
+      case 'toggle-pause': togglePause(el.dataset.clinic || PRIMARY_CLINIC_ID); break;
+      case 'avg-down': changeAvg(PRIMARY_CLINIC_ID, -1); break;
+      case 'avg-up': changeAvg(PRIMARY_CLINIC_ID, 1); break;
       case 'open-walkin': openWalkin(); break;
       case 'copy-link': {
         copyText(el.dataset.url || '').then((ok) => toast(ok ? 'Patient link copied to clipboard.' : 'Could not copy the link.'));
@@ -1622,6 +1914,19 @@
 
   document.addEventListener('input', (event) => {
     const t = event.target;
+    if (t.matches('#location-search')) {
+      const needle = t.value.trim().toLowerCase();
+      let visible = 0;
+      $$('.location-option').forEach((option) => {
+        const haystack = (option.dataset.location + ' ' + (option.dataset.detail || '')).toLowerCase();
+        const show = !needle || haystack.includes(needle);
+        option.hidden = !show;
+        if (show) visible += 1;
+      });
+      const empty = $('#location-empty');
+      if (empty) empty.hidden = visible > 0;
+      return;
+    }
     if (t.matches('[data-form="hero-search"] input[name="q"]')) {
       homeFilters.q = t.value;
       refreshProviderArea();
