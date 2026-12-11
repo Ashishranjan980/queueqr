@@ -12,6 +12,43 @@
   const esc = (value = '') => String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const money = (n) => '₹' + Number(n).toLocaleString('en-IN');
   const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+
+  // ---------- theme ----------
+  const THEME_KEY = 'queueqr-theme';
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme, persist = true) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#000000' : '#F6F3ED');
+    syncThemeButtons(next);
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  function syncThemeButtons(theme = currentTheme()) {
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+    });
+  }
+
+  const themeToggleHTML = () => {
+    const theme = currentTheme();
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    return `<button class="theme-toggle" type="button" data-action="toggle-theme" aria-label="${label}" title="${label}">${icon(theme === 'dark' ? 'sun' : 'moon')}</button>`;
+  };
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
   const uid = (prefix = 'bk') => prefix + '-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
   const todayISO = () => {
@@ -679,6 +716,7 @@
           <button class="location-pill" type="button" data-action="open-location" aria-label="Change area. Current area: ${esc(state.location)}">${icon('map-pin')}<span class="loc-label">${esc(state.location)}</span>${icon('chevron-down', 'loc-caret')}</button>
           <a class="visits-link" href="#/visits">${icon('calendar')}<span class="label">My visits</span>${count ? `<span class="visits-count">${count}</span>` : ''}</a>
           <a class="btn btn-outline" href="#/provider">Clinic dashboard</a>
+          ${themeToggleHTML()}
         </div>
       </div>
     </header>`;
@@ -1485,6 +1523,7 @@
         <div id="dash-overview" class="dash-top">
           <div><span class="eyebrow muted">Clinic dashboard</span><h1>Today at ${esc(clinic.short)}</h1><p>${todayLabel()} · ${esc(clinic.address)} · public listing · demo queue</p></div>
           <div class="dash-top-actions">
+            ${themeToggleHTML()}
             <button class="btn btn-light" type="button" data-action="open-walkin">${icon('plus')} Add walk-in</button>
             <a class="btn btn-primary" href="#/">${icon('user')} Patient view</a>
           </div>
@@ -1533,7 +1572,7 @@
               <h2>Queue settings</h2>
               <div class="setting-row"><div><strong>Average consult</strong><span>Drives the ETA patients see</span></div><div class="stepper"><button type="button" data-action="avg-down" aria-label="Decrease average consult">${icon('minus')}</button><strong>${q.avgMin} min</strong><button type="button" data-action="avg-up" aria-label="Increase average consult">${icon('plus')}</button></div></div>
               <div class="setting-row"><div><strong>Queue status</strong><span>${q.paused ? 'Patients see a paused notice' : 'Patients can join and track'}</span></div><button class="switch" type="button" role="switch" aria-checked="${q.paused}" aria-label="Pause queue" data-action="toggle-pause" data-clinic="${clinic.id}"></button></div>
-              <div class="setting-row"><div><strong>Token prefix</strong><span>Shown on every patient token</span></div><span class="pill pill-dark" style="color:var(--ink);background:#f2eee3">${clinic.prefix}-</span></div>
+              <div class="setting-row"><div><strong>Token prefix</strong><span>Shown on every patient token</span></div><span class="pill token-prefix">${clinic.prefix}-</span></div>
               <button class="dash-reset" type="button" data-action="reset-demo">Reset all demo data</button>
             </section>
           </div>
@@ -1954,6 +1993,7 @@
       }
       case 'reset-demo': resetDemo(); break;
       case 'info': toast(el.dataset.message || 'QueueQR demo prototype.'); break;
+      case 'toggle-theme': toggleTheme(); break;
       default: break;
     }
   });
@@ -2065,6 +2105,10 @@
     };
   }
   window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY) {
+      applyTheme(event.newValue === 'light' ? 'light' : 'dark', false);
+      return;
+    }
     if (event.key !== STORAGE_KEY) return;
     state = loadState();
     if (!$('#modal-root').children.length) renderCurrent();

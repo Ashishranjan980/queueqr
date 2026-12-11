@@ -21,7 +21,7 @@ Open [http://localhost:4173](http://localhost:4173).
 
 ## Areas and facilities
 
-The location picker covers 11 options: **All Bengaluru, Indiranagar, Koramangala, HSR Layout, Jayanagar, Malleshwaram, Rajajinagar, RR Nagar, Whitefield, Electronic City and Yelahanka**. Indiranagar is the default.
+The location picker covers 11 options: **All Bengaluru, Indiranagar, Koramangala, HSR Layout, Jayanagar, Malleshwaram, Rajajinagar, RR Nagar, Whitefield, Electronic City and Yelahanka**. RR Nagar is the default.
 
 The catalogue contains **10 real hospitals/clinics** and **4 real pharmacies**:
 
@@ -62,6 +62,7 @@ The interface labels these differences throughout: **Public listing** chips, a p
 - **Two booking modes** — join the demo live queue for the next token, or reserve a simulated appointment slot.
 - **Live queue page** — token, now-serving number, position, ETA, progress bar, visit timeline, directions, reminder toggle, share QR and cancellation.
 - **My visits** — every token and appointment stored in the browser.
+- **Light/dark theme** — an AMOLED-black dark theme and the warm light theme, toggled from the header or clinic dashboard and remembered across visits.
 
 ### Clinic side
 
@@ -78,7 +79,7 @@ Open **Clinic dashboard** or go to `#/provider`.
 ### Under the hood
 
 - Framework-free HTML, CSS and vanilla JavaScript.
-- `localStorage` persistence under `queueqr:v3`.
+- `localStorage` persistence under `queueqr:v4`; the theme preference uses `queueqr-theme`.
 - Cross-tab live updates with `BroadcastChannel`, plus a `storage` event fallback.
 - Real QR generation with the vendored `qrcode.min.js`.
 - Client-side hash routing: `#/`, `#/clinic/:id`, `#/queue/:id`, `#/visits`, `#/provider`.
@@ -118,4 +119,4 @@ This is a student prototype, not a production medical system.
 
 ## Design
 
-The visual identity follows the QueueQR project deck: deep green (`#0d332b`), cream (`#faf7f0`), teal (`#33B7C9`), blue (`#2469B4`), coral and gold, with Fraunces display type and Manrope for UI text. The layout is responsive from small phones through desktop.
+A warm neutral design system with a single burnt-orange accent and Geist typography. Light mode uses warm off-white surfaces; dark mode is true AMOLED black with near-black elevated cards, soft hairlines and a brighter accent for contrast. The header and clinic dashboard each carry a theme toggle, and the choice is applied before first paint so there is no flash. Layouts are responsive from small phones through desktop.
