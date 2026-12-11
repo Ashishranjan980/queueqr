@@ -4,6 +4,8 @@ QueueQR is a front-end-only prototype of a healthcare discovery and live-queue p
 
 Built for the VTU **Innovation & Design Thinking Lab (1BIDTL158)** activity book. The product concept and field work focus on outpatient waiting in Bengaluru.
 
+**Live demo:** [queueqr.vercel.app](https://queueqr.vercel.app/) · **Source:** [github.com/Ashishranjan980/queueqr](https://github.com/Ashishranjan980/queueqr)
+
 ## Run it
 
 No build step or dependencies.
@@ -101,7 +103,7 @@ This is a student prototype, not a production medical system.
 - No backend, authentication, payments, SMS or real appointment inventory.
 - All queue, fee, rating and availability values are simulated.
 - Bookings live only in the current browser profile.
-- QR links point at `http://localhost:4173`, so they work on the machine running the demo.
+- QR links use the current page address, so they work on localhost during development and on the deployed demo.
 - Facility data is from public listings and can change; confirm directly with the facility.
 - Not for real medical bookings or clinical decisions.
 
