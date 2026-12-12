@@ -345,6 +345,109 @@
       ]
     },
     {
+      id: 'bgs-kengeri', name: 'Gleneagles BGS Hospital, Kengeri', short: 'BGS Kengeri', prefix: 'BG', monogram: 'BG',
+      type: 'Multispeciality hospital', area: 'Kengeri',
+      address: '67, Uttarahalli Main Road, Sunkalpalya, Bengaluru 560060',
+      coords: [12.903, 77.4975], rating: 4.7, reviews: 1048, fee: 800, open: true, hours: 'Open 24 hours',
+      phone: '+91 92402 65553', accent: '#1C1917', soft: '#EFEAE2',
+      website: 'https://www.gleneagleshospitals.co.in/bengaluru/kengeri', sourceName: 'Gleneagles Hospitals',
+      departments: ['Cardiology', 'Nephrology', 'Urology'],
+      tags: ['Multispeciality hospital', 'Cardiac sciences', 'Nephrology', 'Urology'],
+      about: 'Gleneagles BGS Hospital on Uttarahalli Main Road, Kengeri, near RR Nagar and Uttarahalli. The hospital lists 24/7 emergency care and publicly listed consultants in cardiology, nephrology and urology.',
+      doctors: [
+        { id: 'bgs-ravindranath-reddy', name: 'Dr. Ravindranath Reddy D R', dept: 'Cardiology', qualification: 'Senior Consultant – Cardiology', next: 'Today, 10:30 AM', initials: 'RR', tone: 'coral' },
+        { id: 'bgs-anil-kumar', name: 'Dr. Anil Kumar B T', dept: 'Nephrology', qualification: 'Senior Consultant & Unit Head – Nephrology', next: 'Today, 11:15 AM', initials: 'AK', tone: 'teal' },
+        { id: 'bgs-narendra-s', name: 'Dr. Narendra S', dept: 'Urology', qualification: 'Senior Consultant – Urology', next: 'Today, 12:00 PM', initials: 'NS', tone: 'blue' }
+      ],
+      services: [
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 800, duration: '20 min', note: 'Heart health reviews and follow-up care.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 350, duration: '15 min', note: 'Resting ECG with report.' },
+        { id: 'nephro-consult', name: 'Nephrology consultation', dept: 'Nephrology', fee: 900, duration: '20 min', note: 'Kidney health reviews and follow-up care.' },
+        { id: 'urology-consult', name: 'Urology consultation', dept: 'Urology', fee: 850, duration: '20 min', note: 'Urinary, prostate and kidney-related concerns.' }
+      ]
+    },
+    {
+      id: 'atreum-rr-nagar', name: 'Atreum Speciality Hospital, RR Nagar', short: 'Atreum RR Nagar', prefix: 'AT', monogram: 'AT',
+      type: 'Speciality hospital', area: 'RR Nagar',
+      address: 'Ideal Homes Layout, Kenchenhalli, Rajarajeshwari Nagar, Bengaluru 560098',
+      coords: [12.9215, 77.5128], rating: 4.6, reviews: 412, fee: 600, open: true, hours: 'Open 24 hours',
+      phone: '+91 96069 70542', accent: '#1C1917', soft: '#EFEAE2',
+      website: 'https://www.atreumhospital.com/', sourceName: 'Atreum Hospitals',
+      departments: ['General Medicine', 'Dermatology', 'Paediatrics', 'Orthopaedics', 'Urology', 'Nephrology', 'Diagnostics'],
+      tags: ['Speciality hospital', '24/7 emergency', 'Orthopaedics', 'Radiology'],
+      about: 'Atreum Speciality Hospital in Ideal Homes Layout, Kenchenhalli, Rajarajeshwari Nagar. Its public doctor listings cover general medicine, dermatology, paediatrics, orthopaedics, urology, nephrology and radiology, with 24/7 emergency services.',
+      doctors: [
+        { id: 'atreum-shashi-kumar', name: 'Dr. Shashi Kumar N', dept: 'General Medicine', qualification: 'Senior Consultant – General Physician', next: 'Today, 10:30 AM', initials: 'SK', tone: 'teal' },
+        { id: 'atreum-bhanu-prakash', name: 'Dr. Bhanu Prakash', dept: 'Dermatology', qualification: 'Senior Consultant – Dermatology', next: 'Today, 11:15 AM', initials: 'BP', tone: 'gold' },
+        { id: 'atreum-vivekananda', name: 'Dr. Vivekananda M S', dept: 'Paediatrics', qualification: 'Consultant – Paediatrics', next: 'Today, 12:00 PM', initials: 'VS', tone: 'blue' },
+        { id: 'atreum-chethan-kumar', name: 'Dr. Chethan Kumar P', dept: 'Orthopaedics', qualification: 'Consultant – Orthopaedics', next: 'Today, 12:30 PM', initials: 'CP', tone: 'coral' },
+        { id: 'atreum-amith-b', name: 'Dr. Amith B', dept: 'Urology', qualification: 'Consultant – Urology', next: 'Today, 1:00 PM', initials: 'AB', tone: 'teal' },
+        { id: 'atreum-ravi-kiran', name: 'Dr. Ravi Kiran', dept: 'Nephrology', qualification: 'Consultant – Nephrology', next: 'Today, 1:30 PM', initials: 'RK', tone: 'blue' },
+        { id: 'atreum-nandish-hr', name: 'Dr. Nandish H R', dept: 'Diagnostics', qualification: 'Senior Consultant – Radiology', next: 'Today, 2:00 PM', initials: 'NR', tone: 'gold' }
+      ],
+      services: [
+        { id: 'gm-consult', name: 'General medicine consultation', dept: 'General Medicine', fee: 600, duration: '20 min', note: 'Adult medicine, fever and routine reviews.' },
+        { id: 'derm-consult', name: 'Dermatology consultation', dept: 'Dermatology', fee: 650, duration: '20 min', note: 'Skin, hair and nail concerns.' },
+        { id: 'child-consult', name: 'Paediatric consultation', dept: 'Paediatrics', fee: 600, duration: '20 min', note: 'Child health checks and common illnesses.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 700, duration: '20 min', note: 'Bone, joint and mobility concerns.' },
+        { id: 'urology-consult', name: 'Urology consultation', dept: 'Urology', fee: 750, duration: '20 min', note: 'Urinary and prostate-related concerns.' },
+        { id: 'nephro-consult', name: 'Nephrology consultation', dept: 'Nephrology', fee: 700, duration: '20 min', note: 'Kidney health reviews and follow-up care.' },
+        { id: 'xray', name: 'Digital X-ray', dept: 'Diagnostics', fee: 450, duration: '15 min', note: 'Single view with radiologist report.' }
+      ]
+    },
+    {
+      id: 'rashtrotthana-rr-nagar', name: 'Jayadev Memorial Rashtrotthana Hospital & Research Centre', short: 'Rashtrotthana Hospital', prefix: 'RH', monogram: 'RH',
+      type: 'Multispeciality hospital', area: 'RR Nagar',
+      address: 'Rajarajeshwari Nagar, BEML 5th Stage, Bengaluru 560098',
+      coords: [12.9148, 77.5098], rating: 4.6, reviews: 358, fee: 600, open: true, hours: 'Open 24 hours',
+      phone: '+91 80 3523 9999', accent: '#1C1917', soft: '#EFEAE2',
+      website: 'https://www.rashtrotthanahospital.com/', sourceName: 'Rashtrotthana Hospital',
+      departments: ['General Medicine', 'Cardiology', 'Dermatology', 'Paediatrics', 'Orthopaedics', 'Nephrology', 'Urology'],
+      tags: ['Multispeciality hospital', 'Integrated care', 'Cardiology', 'Orthopaedics'],
+      about: 'Jayadev Memorial Rashtrotthana Hospital & Research Centre in BEML 5th Stage, Rajarajeshwari Nagar. Rashtrotthana lists integrated multispeciality care with publicly listed consultants in internal medicine, cardiology, dermatology, paediatrics, orthopaedics and nephrology.',
+      doctors: [
+        { id: 'rashtrotthana-krishnamurthy', name: 'Dr. H. M. Krishnamurthy', dept: 'General Medicine', qualification: 'Consultant – Internal Medicine', next: 'Today, 10:30 AM', initials: 'HK', tone: 'teal' },
+        { id: 'rashtrotthana-suhas-raj', name: 'Dr. Suhas Raj S', dept: 'Cardiology', qualification: 'Consultant – Cardiology', next: 'Today, 11:15 AM', initials: 'SR', tone: 'coral' },
+        { id: 'rashtrotthana-meena-hb', name: 'Dr. Meena H. B', dept: 'Dermatology', qualification: 'Consultant – Dermatology', next: 'Today, 12:00 PM', initials: 'MB', tone: 'gold' },
+        { id: 'rashtrotthana-dhanyatha', name: 'Dr. Dhanyatha Muninarayan', dept: 'Paediatrics', qualification: 'Consultant – Paediatrics', next: 'Today, 12:30 PM', initials: 'DM', tone: 'blue' },
+        { id: 'rashtrotthana-mahesh-kulkarni', name: 'Dr. Mahesh Kulkarni', dept: 'Orthopaedics', qualification: 'Consultant – Orthopaedics', next: 'Today, 1:00 PM', initials: 'MK', tone: 'teal' },
+        { id: 'rashtrotthana-nithin-j', name: 'Dr. Nithin J', dept: 'Nephrology', qualification: 'Consultant – Nephrology', next: 'Today, 1:30 PM', initials: 'NJ', tone: 'blue' }
+      ],
+      services: [
+        { id: 'gm-consult', name: 'Internal medicine consultation', dept: 'General Medicine', fee: 600, duration: '20 min', note: 'Adult medicine and routine follow-up care.' },
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 700, duration: '20 min', note: 'Heart health reviews and follow-up care.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 300, duration: '15 min', note: 'Resting ECG with report.' },
+        { id: 'derm-consult', name: 'Dermatology consultation', dept: 'Dermatology', fee: 650, duration: '20 min', note: 'Skin, hair and nail concerns.' },
+        { id: 'child-consult', name: 'Paediatric consultation', dept: 'Paediatrics', fee: 600, duration: '20 min', note: 'Child health checks and common illnesses.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 700, duration: '20 min', note: 'Bone, joint and mobility concerns.' },
+        { id: 'nephro-consult', name: 'Nephrology consultation', dept: 'Nephrology', fee: 750, duration: '20 min', note: 'Kidney health reviews and follow-up care.' }
+      ]
+    },
+    {
+      id: 'rrmch-kambipura', name: 'RajaRajeswari Medical College & Hospital', short: 'RRMCH Hospital', prefix: 'RM', monogram: 'RM',
+      type: 'Teaching hospital', area: 'Kengeri',
+      address: '#202, Kambipura, Mysore Road, Bengaluru 560074',
+      coords: [12.906, 77.488], rating: 4.5, reviews: 690, fee: 350, open: true, hours: 'Open 24 hours',
+      phone: '1800 4250 2222', accent: '#1C1917', soft: '#EFEAE2',
+      website: 'https://hospital.rrmch.org/', sourceName: 'RajaRajeswari Medical College & Hospital',
+      departments: ['General Medicine', 'Cardiology', 'Orthopaedics', 'Paediatrics'],
+      tags: ['Teaching hospital', '24-hour services', 'Cardiology', 'Paediatrics'],
+      about: 'RajaRajeswari Medical College & Hospital (RRMCH) on Mysore Road at Kambipura, near RR Nagar and Kengeri. The teaching hospital lists general medicine, cardiology, orthopaedics and paediatrics, with 24-hour services.',
+      doctors: [
+        { id: 'rrmch-prakash', name: 'Dr. K. G. Prakash', dept: 'General Medicine', qualification: 'Professor & HOD – General Medicine', next: 'Today, 10:30 AM', initials: 'KP', tone: 'teal' },
+        { id: 'rrmch-raghu', name: 'Dr. T. R. Raghu', dept: 'Cardiology', qualification: 'Professor & HOD – Cardiology', next: 'Today, 11:15 AM', initials: 'TR', tone: 'coral' },
+        { id: 'rrmch-gopinath', name: 'Dr. K. M. Gopinath', dept: 'Orthopaedics', qualification: 'Professor & HOD – Orthopaedics', next: 'Today, 12:00 PM', initials: 'KG', tone: 'blue' },
+        { id: 'rrmch-rajanish', name: 'Dr. Rajanish K. V', dept: 'Paediatrics', qualification: 'Professor & HOD – Paediatrics', next: 'Today, 12:30 PM', initials: 'RK', tone: 'gold' }
+      ],
+      services: [
+        { id: 'gm-consult', name: 'General medicine consultation', dept: 'General Medicine', fee: 350, duration: '20 min', note: 'Adult medicine and routine follow-up care.' },
+        { id: 'cardio-consult', name: 'Cardiology consultation', dept: 'Cardiology', fee: 500, duration: '20 min', note: 'Heart health reviews and follow-up care.' },
+        { id: 'ecg', name: 'ECG', dept: 'Cardiology', fee: 250, duration: '15 min', note: 'Resting ECG with report.' },
+        { id: 'ortho-consult', name: 'Orthopaedic consultation', dept: 'Orthopaedics', fee: 450, duration: '20 min', note: 'Bone, joint and mobility concerns.' },
+        { id: 'child-consult', name: 'Paediatric consultation', dept: 'Paediatrics', fee: 350, duration: '20 min', note: 'Child health checks and common illnesses.' }
+      ]
+    },
+    {
       id: 'manipal-whitefield', name: 'Manipal Hospital Whitefield', short: 'Manipal Whitefield', prefix: 'MW', monogram: 'MW',
       type: 'Multispeciality hospital', area: 'Whitefield',
       address: 'ITPL Main Road, opposite Prestige Shantiniketan, Whitefield, Bengaluru 560066',
@@ -462,6 +565,18 @@
       address: 'No. 89, Kempegowda Road, RR Nagar, Bengaluru 560098',
       coords: [12.9289, 77.5193], phone: '+91 91640 73693', hours: 'Call to confirm timings',
       website: mapsSearchUrl('Vinayaka Medicals Kempegowda Road', 'RR Nagar Bengaluru'), sourceName: 'Google Maps listing'
+    },
+    {
+      id: 'apollo-ideal-homes-rr-nagar', name: 'Apollo Pharmacy, RR Nagar (Ideal Homes)', area: 'RR Nagar',
+      address: 'No. 416/285C, Ground Floor, 1st Phase, HBCS Ltd, Ideal Homes Layout, Rajarajeshwari Nagar, Bengaluru 560098',
+      coords: [12.9265, 77.5188], phone: '+91 80 4091 7716', hours: '9:00 AM – 11:00 PM, daily',
+      website: 'https://www.apollopharmacy.in/medical-stores/bangalore/apollo_pharmacy_rr_nagar-15835', sourceName: 'Apollo Pharmacy'
+    },
+    {
+      id: 'apollo-rr-nagar-2', name: 'Apollo Pharmacy, RR Nagar 2 (BEML 4th Stage)', area: 'RR Nagar',
+      address: 'No. 2181/877, Ground Floor, BEML, 4th Stage, Halagevaderahalli, Rajarajeshwari Nagar, Bengaluru 560098',
+      coords: [12.9165, 77.5105], phone: '+91 80 2295 1510', hours: '9:00 AM – 11:00 PM, daily',
+      website: 'https://www.apollopharmacy.in/medical-stores/bangalore/apollo_pharmacy_rr_nagar_2-15862', sourceName: 'Apollo Pharmacy'
     }
   ];
 
@@ -476,6 +591,10 @@
     'pathway-rr-nagar': { serving: 8, lastIssued: 11, avgMin: 8, servedToday: 16 },
     'anugraha-rr-nagar': { serving: 4, lastIssued: 6, avgMin: 10, servedToday: 9 },
     'rxdx-rr-nagar': { serving: 7, lastIssued: 9, avgMin: 9, servedToday: 12 },
+    'bgs-kengeri': { serving: 18, lastIssued: 21, avgMin: 8, servedToday: 31 },
+    'atreum-rr-nagar': { serving: 9, lastIssued: 12, avgMin: 8, servedToday: 17 },
+    'rashtrotthana-rr-nagar': { serving: 14, lastIssued: 18, avgMin: 7, servedToday: 24 },
+    'rrmch-kambipura': { serving: 22, lastIssued: 27, avgMin: 9, servedToday: 38 },
     'manipal-whitefield': { serving: 21, lastIssued: 24, avgMin: 6, servedToday: 33 },
     'manipal-ecity': { serving: 3, lastIssued: 5, avgMin: 7, servedToday: 9 },
     'sparsh-yelahanka': { serving: 7, lastIssued: 9, avgMin: 6, servedToday: 13 }
@@ -796,6 +915,130 @@
     return CLINICS.filter((c) => c.departments.includes(name) && inAreaScope(c)).length;
   }
 
+  let searchSuggestionIndex = -1;
+
+  function searchSuggestionItems(queryRaw) {
+    const needle = String(queryRaw || '').trim().toLowerCase();
+    if (!needle) return [];
+    const items = [];
+    const kindOrder = { clinic: 0, doctor: 1, dept: 2 };
+    CLINICS.filter(inAreaScope).forEach((c) => {
+      const rank = areaRank(c);
+      if (c.name.toLowerCase().includes(needle)) {
+        items.push({ kind: 'clinic', value: c.id, title: c.name, meta: `${c.area} · ${c.type}`, icon: 'building', score: c.name.toLowerCase().startsWith(needle) ? 0 : 2, rank });
+      }
+      c.doctors.forEach((d) => {
+        if (d.name.toLowerCase().includes(needle) || d.dept.toLowerCase().includes(needle)) {
+          items.push({ kind: 'doctor', value: d.name, title: d.name, meta: `${d.dept} · ${c.short}`, icon: 'user', score: d.name.toLowerCase().startsWith(needle) ? 1 : 3, rank });
+        }
+      });
+    });
+    DEPARTMENTS.forEach((d) => {
+      if (d.name.toLowerCase().includes(needle)) {
+        items.push({ kind: 'dept', value: d.name, title: d.name, meta: 'Specialty', icon: d.icon, score: d.name.toLowerCase().startsWith(needle) ? 1 : 3, rank: 0 });
+      }
+    });
+    const seen = new Set();
+    return items
+      .filter((item) => {
+        const key = `${item.kind}|${item.value}|${item.meta}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .sort((a, b) => a.score - b.score || a.rank - b.rank || kindOrder[a.kind] - kindOrder[b.kind] || a.title.localeCompare(b.title))
+      .slice(0, 8);
+  }
+
+  function highlightSuggestionText(text, query) {
+    const needle = String(query || '').trim().toLowerCase();
+    const idx = needle ? String(text).toLowerCase().indexOf(needle) : -1;
+    if (idx < 0) return esc(text);
+    return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + needle.length)) + '</mark>' + esc(text.slice(idx + needle.length));
+  }
+
+  function closeSearchSuggestions() {
+    const panel = $('#search-suggestions');
+    const input = $('#hero-search-input');
+    if (panel) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+    }
+    searchSuggestionIndex = -1;
+    if (input) {
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    }
+  }
+
+  function renderSearchSuggestions() {
+    const input = $('#hero-search-input');
+    const panel = $('#search-suggestions');
+    if (!input || !panel) return;
+    const query = input.value.trim();
+    if (!query) {
+      closeSearchSuggestions();
+      return;
+    }
+    const items = searchSuggestionItems(query);
+    searchSuggestionIndex = -1;
+    input.removeAttribute('aria-activedescendant');
+    if (!items.length) {
+      panel.innerHTML = '<div class="search-suggestion-empty">No matching hospitals or doctors</div>';
+      panel.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    panel.innerHTML = items.map((item, i) => `<button class="search-suggestion-option" id="search-suggestion-${i}" type="button" role="option" aria-selected="false" data-action="pick-suggestion" data-kind="${item.kind}" data-value="${esc(item.value)}"><span class="search-suggestion-icon">${icon(item.icon)}</span><span class="search-suggestion-text"><strong>${highlightSuggestionText(item.title, query)}</strong><small>${esc(item.meta)}</small></span></button>`).join('');
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+
+  function setActiveSearchSuggestion(nextIndex) {
+    const options = $$('.search-suggestion-option');
+    if (!options.length) return -1;
+    searchSuggestionIndex = ((nextIndex % options.length) + options.length) % options.length;
+    options.forEach((option, i) => {
+      const active = i === searchSuggestionIndex;
+      option.classList.toggle('active', active);
+      option.setAttribute('aria-selected', String(active));
+    });
+    const input = $('#hero-search-input');
+    const active = options[searchSuggestionIndex];
+    if (input && active) input.setAttribute('aria-activedescendant', active.id);
+    if (active) active.scrollIntoView({ block: 'nearest' });
+    return searchSuggestionIndex;
+  }
+
+  function selectSearchSuggestion(option) {
+    if (!option) return;
+    const kind = option.dataset.kind;
+    const value = option.dataset.value || '';
+    closeSearchSuggestions();
+    if (kind === 'clinic') {
+      navigate('#/clinic/' + value);
+      return;
+    }
+    const input = $('#hero-search-input');
+    if (kind === 'dept') {
+      homeFilters.dept = value;
+      homeFilters.q = '';
+      if (input) input.value = '';
+    } else {
+      homeFilters.q = value;
+      homeFilters.dept = 'All';
+      if (input) input.value = value;
+    }
+    if ($('#provider-grid')) {
+      refreshProviderArea();
+      const target = document.getElementById('providers');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      pendingScroll = 'providers';
+      navigate('#/');
+    }
+  }
+
   function heroPreviewHTML() {
     const myBooking = state.bookings.find((b) => b.mine && b.mode === 'queue' && liveStatus(b) === 'waiting');
     const fallback = CLINICS.filter(inAreaScope)[0] || getClinic(PRIMARY_CLINIC_ID);
@@ -826,7 +1069,7 @@
   }
 
   function renderHome() {
-    document.title = 'QueueQR — Care nearby. Skip the waiting room.';
+    document.title = 'QueueQR — Healthcare';
     const specialtyTiles = DEPARTMENTS.map((d) => {
       const active = homeFilters.dept === d.name;
       return `<button class="specialty ${active ? 'active' : ''}" type="button" data-action="pick-dept" data-dept="${esc(d.name)}" data-dept-tile="${esc(d.name)}" style="--accent:${d.color};--soft:${d.soft}">
@@ -839,11 +1082,13 @@
     return `<div class="hero-shell"><div class="container">
       <section class="hero">
         <div class="hero-copy">
-          <span class="eyebrow">Healthcare discovery &amp; live queues</span>
-          <h1>Care nearby.<em>Skip the waiting room.</em></h1>
-          <p class="hero-sub">Find hospitals, clinics and medical shops across Bengaluru. Join the live queue, then track your turn from home — no crowded waiting rooms.</p>
+          <span class="eyebrow" aria-hidden="true">Healthcare</span>
+          <h1 class="sr-only">Healthcare</h1>
           <form class="hero-search" data-form="hero-search" role="search">
-            <div class="search-field">${icon('search')}<input type="search" name="q" value="${esc(homeFilters.q)}" placeholder="Specialty, clinic or doctor" aria-label="Search clinics and doctors" autocomplete="off"></div>
+            <div class="search-wrap">
+              <div class="search-field">${icon('search')}<input id="hero-search-input" type="search" name="q" value="${esc(homeFilters.q)}" placeholder="Specialty, clinic or doctor" aria-label="Search clinics and doctors" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" role="combobox" autocomplete="off"></div>
+              <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+            </div>
             <button class="search-loc" type="button" data-action="open-location" aria-label="Change area. Current area: ${esc(state.location)}">${icon('map-pin')} ${esc(state.location)} ${icon('chevron-down', 'loc-caret')}</button>
             <button class="btn btn-primary" type="submit">Search</button>
           </form>
@@ -1073,7 +1318,7 @@
           <div class="booking-card">
             <div class="fee-line"><div><small>Simulated fee from</small><strong>${money(c.fee)}</strong><span>Pay at the clinic</span></div><span class="pill ${c.open ? 'pill-green' : ''}">${c.open ? 'Open now' : 'Closed'}</span></div>
             <h3 style="margin-top:14px">Book your visit</h3>
-            <p>Join the demo live queue from anywhere, or reserve a simulated appointment slot.</p>
+            <p>Join the live queue from anywhere, or reserve a simulated appointment slot.</p>
             <div class="queue-mini">
               <div class="queue-mini-top"><span><span class="live-dot"></span> Demo live queue</span><span style="color:var(--muted-2);font-size:9px">Updated just now</span></div>
               <div class="queue-mini-main">
@@ -1081,7 +1326,11 @@
                 <div class="wait"><small>Estimated wait</small><strong>${w.paused ? 'Paused' : (w.minutes <= 4 ? 'Any moment' : '~' + w.minutes + ' min')}</strong></div>
               </div>
             </div>
-            <button class="btn btn-primary btn-block" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="queue">${icon('users')} Join demo queue</button>
+            <div class="booking-qr">
+              <div class="qr-box js-qr" data-qr="${esc(pageUrl('#/clinic/' + c.id + '?join=1'))}" role="img" aria-label="QR code to join the ${esc(c.name)} queue"></div>
+              <div class="booking-qr-copy"><strong>Scan to join queue</strong><span>Open this clinic's form, enter your details and get your token.</span></div>
+            </div>
+            <button class="btn btn-primary btn-block" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="queue">${icon('users')} Join queue</button>
             <div class="divider-text">or book a slot</div>
             <button class="btn btn-light btn-block" type="button" data-action="open-booking" data-clinic="${c.id}" data-mode="slot">${icon('calendar')} Choose a time</button>
             <div class="fine">${icon('shield')} No payment now · free cancellation</div>
@@ -1896,6 +2145,7 @@
         break;
       }
       case 'pick-dept': {
+        closeSearchSuggestions();
         homeFilters.dept = el.dataset.dept || 'All';
         homeFilters.q = '';
         const search = $('[data-form="hero-search"] input[name="q"]');
@@ -1917,6 +2167,7 @@
         break;
       }
       case 'clear-filters': {
+        closeSearchSuggestions();
         homeFilters.q = '';
         homeFilters.dept = 'All';
         homeFilters.openNow = false;
@@ -1931,6 +2182,7 @@
         break;
       }
       case 'quick-search': {
+        closeSearchSuggestions();
         homeFilters.q = el.dataset.q || '';
         homeFilters.dept = 'All';
         const search = $('[data-form="hero-search"] input[name="q"]');
@@ -1940,6 +2192,7 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         break;
       }
+      case 'pick-suggestion': selectSearchSuggestion(el); break;
       case 'open-location': openLocationModal(); break;
       case 'pick-location': {
         const next = el.dataset.location;
@@ -2012,6 +2265,7 @@
     if (!form) return;
     event.preventDefault();
     if (form.dataset.form === 'hero-search') {
+      closeSearchSuggestions();
       const data = new FormData(form);
       homeFilters.q = String(data.get('q') || '');
       homeFilters.dept = 'All';
@@ -2082,6 +2336,7 @@
     if (t.matches('[data-form="hero-search"] input[name="q"]')) {
       homeFilters.q = t.value;
       refreshProviderArea();
+      renderSearchSuggestions();
       return;
     }
     if (t.matches('[data-draft-input]') && bookingDraft) {
@@ -2094,7 +2349,41 @@
   });
 
   document.addEventListener('keydown', (event) => {
+    const t = event.target;
+    if (t && t.matches && t.matches('#hero-search-input')) {
+      const panel = $('#search-suggestions');
+      const options = $$('.search-suggestion-option');
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!panel || panel.hidden) renderSearchSuggestions();
+        const count = $$('.search-suggestion-option').length;
+        if (count) setActiveSearchSuggestion(event.key === 'ArrowDown' ? searchSuggestionIndex + 1 : (searchSuggestionIndex < 0 ? count - 1 : searchSuggestionIndex - 1));
+        return;
+      }
+      if (event.key === 'Enter' && panel && !panel.hidden && searchSuggestionIndex >= 0 && options[searchSuggestionIndex]) {
+        event.preventDefault();
+        selectSearchSuggestion(options[searchSuggestionIndex]);
+        return;
+      }
+      if (event.key === 'Escape' && panel && !panel.hidden) {
+        event.preventDefault();
+        closeSearchSuggestions();
+        return;
+      }
+    }
     if (event.key === 'Escape' && $('#modal-root').children.length) closeModal();
+  });
+
+  document.addEventListener('focusin', (event) => {
+    const t = event.target;
+    if (t && t.matches && t.matches('#hero-search-input')) renderSearchSuggestions();
+  });
+
+  document.addEventListener('focusout', (event) => {
+    const t = event.target;
+    if (!t || !t.closest || !t.closest('.search-wrap')) return;
+    const next = event.relatedTarget;
+    if (!next || !next.closest || !next.closest('.search-wrap')) closeSearchSuggestions();
   });
 
   // cross-tab live sync

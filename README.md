@@ -1,6 +1,6 @@
-# QueueQR — Care nearby. Skip the waiting room.
+# QueueQR — Healthcare
 
-QueueQR is a front-end-only prototype of a healthcare discovery and live-queue product for Bengaluru. Patients can switch areas, find a nearby hospital or medical shop, join a demo queue, track their token and book a simulated appointment slot. Clinic staff get a dashboard to call the next patient, pause the queue, add walk-ins and show a queue QR.
+QueueQR is a front-end-only prototype of a healthcare discovery and live-queue product for Bengaluru. Patients can switch areas, find a nearby hospital or medical shop, join the queue, track their token and book a simulated appointment slot. Clinic staff get a dashboard to call the next patient, pause the queue, add walk-ins and show a queue QR.
 
 Built for the VTU **Innovation & Design Thinking Lab (1BIDTL158)** activity book. The product concept and field work focus on outpatient waiting in Bengaluru.
 
@@ -23,7 +23,7 @@ Open [http://localhost:4173](http://localhost:4173).
 
 The location picker covers 11 options: **All Bengaluru, Indiranagar, Koramangala, HSR Layout, Jayanagar, Malleshwaram, Rajajinagar, RR Nagar, Whitefield, Electronic City and Yelahanka**. RR Nagar is the default.
 
-The catalogue contains **10 real hospitals/clinics** and **4 real pharmacies**:
+The catalogue contains **17 real hospitals/clinics** and **10 real pharmacies**:
 
 | Area | Hospital / clinic | Pharmacy |
 | --- | --- | --- |
@@ -33,7 +33,8 @@ The catalogue contains **10 real hospitals/clinics** and **4 real pharmacies**:
 | Jayanagar | Sagar Hospitals, Jayanagar | MedPlus Jayanagar 4th T Block |
 | Malleshwaram | Manipal Hospital Malleshwaram | — |
 | Rajajinagar | Fortis Hospital, Rajajinagar | Apollo Pharmacy Rajajinagar |
-| RR Nagar | SPARSH Hospital, RR Nagar | Fortis Healthworld, RR Nagar |
+| RR Nagar | SPARSH Hospital, Pathway Hospital, Anugraha Clinic, RxDx Clinics, Atreum Speciality Hospital, Jayadev Memorial Rashtrotthana Hospital | Fortis Healthworld; MedPlus Kenchenahalli; Apollo BEML Layout, Apollo RR Nagar (Ideal Homes) and Apollo RR Nagar 2; Aster Pharmacy; Vinayaka Medicals |
+| Kengeri (near RR Nagar) | Gleneagles BGS Hospital, RajaRajeswari Medical College & Hospital (Kambipura) | — |
 | Whitefield | Manipal Hospital Whitefield | — |
 | Electronic City | Manipal Hospital Electronic City | — |
 | Yelahanka | SPARSH Hospital, Yelahanka | — |
@@ -56,10 +57,10 @@ The interface labels these differences throughout: **Public listing** chips, a p
 ### Patient side
 
 - **Area-aware discovery** — location picker in the header and hero; selected area first, plus facilities within roughly 6 km; All Bengaluru shows every listing.
-- **Search and filters** — search by facility, area, speciality or doctor; department tiles; open-now, under-₹500 and under-20-minute filters; sort by recommended, nearest, shortest wait, lowest fee or rating.
+- **Search and filters** — search by facility, area, speciality or doctor, with a live suggestion dropdown matching hospitals, doctors and specialties as you type; department tiles; open-now, under-₹500 and under-20-minute filters; sort by recommended, nearest, shortest wait, lowest fee or rating.
 - **Hospital and pharmacy listings** — real facility details, contact links, Google Maps directions, source links and clear public/demo labels.
-- **Clinic profiles** — departments, publicly listed doctors, services, simulated fees, address, hours, live demo queue snapshot and a booking card.
-- **Two booking modes** — join the demo live queue for the next token, or reserve a simulated appointment slot.
+- **Clinic profiles** — departments, publicly listed doctors, services, simulated fees, address, hours, live demo queue snapshot and a booking card with an instant scan-to-join QR code.
+- **Two booking modes** — join the live queue for the next token, or reserve a simulated appointment slot.
 - **Live queue page** — token, now-serving number, position, ETA, progress bar, visit timeline, directions, reminder toggle, share QR and cancellation.
 - **My visits** — every token and appointment stored in the browser.
 - **Light/dark theme** — an AMOLED-black dark theme and the warm light theme, toggled from the header or clinic dashboard and remembered across visits.
@@ -73,7 +74,7 @@ Open **Clinic dashboard** or go to `#/provider`.
 - Pause / resume the queue; patient tabs update immediately.
 - Full queue table with estimated waits.
 - **Add walk-in** and issue the next token.
-- **Queue QR** with a real scannable code and copyable patient link.
+- **Queue QR** with a real scannable code and copyable patient link; every clinic page also shows a scan-to-join QR that opens the booking form.
 - Average-consultation stepper and **Reset demo data**.
 
 ### Under the hood
@@ -89,11 +90,11 @@ Open **Clinic dashboard** or go to `#/provider`.
 
 Open the app in two tabs side by side.
 
-1. **Patient tab:** keep **Indiranagar** selected and click **Join demo queue** on Manipal Clinic Indiranagar. A token such as `MI-29` is created.
+1. **Patient tab:** keep **Indiranagar** selected and click **Join queue** on Manipal Clinic Indiranagar (or scan the QR on its clinic page). A token such as `MI-29` is created.
 2. **Clinic tab:** open **Clinic dashboard**. The new patient appears in the queue table.
 3. Click **Call next patient**. Switch to the patient tab: now-serving, position and ETA update without a reload.
 4. Click **Pause queue**. The patient sees the paused notice; resume it.
-5. Open the **Queue QR** and copy the patient link — it opens the clinic page with the booking modal ready.
+5. Open the **Queue QR** (or the QR on any clinic page) and copy/scan it — it opens the clinic page with the booking modal ready.
 6. Use **Add walk-in** to issue a front-desk token, or **Reset demo data** to return to the seeded state.
 7. Use the header area pill to switch to **Jayanagar**, **Rajajinagar**, **RR Nagar** or **All Bengaluru** and watch the hospital and pharmacy lists change.
 
