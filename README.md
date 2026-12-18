@@ -67,8 +67,9 @@ The interface labels these differences throughout: **Public listing** chips, a p
 
 ### Clinic side
 
-Open **Clinic dashboard** or go to `#/provider`.
+Open **Clinic dashboard** or go to `#/provider` (optionally `#/provider?clinic=<id>` to open a specific clinic).
 
+- **Clinic switcher** — click the clinic card in the sidebar (or **Switch clinic** on mobile) to change the workspace between all 17 hospitals and clinics; the picked clinic is remembered and gets its own queue, walk-ins, QR code and settings.
 - Today's overview: patients waiting, now serving, average consultation time and patients seen.
 - **Call next**, **call a specific token** and **mark no-show**.
 - Pause / resume the queue; patient tabs update immediately.
@@ -80,7 +81,7 @@ Open **Clinic dashboard** or go to `#/provider`.
 ### Under the hood
 
 - Framework-free HTML, CSS and vanilla JavaScript.
-- `localStorage` persistence under `queueqr:v4`; the theme preference uses `queueqr-theme`.
+- `localStorage` persistence under `queueqr:v4`; theme preference uses `queueqr-theme`, and the dashboard's selected clinic uses `queueqr:dashboard-clinic`.
 - Cross-tab live updates with `BroadcastChannel`, plus a `storage` event fallback.
 - Real QR generation with the vendored `qrcode.min.js`.
 - Client-side hash routing: `#/`, `#/clinic/:id`, `#/queue/:id`, `#/visits`, `#/provider`.

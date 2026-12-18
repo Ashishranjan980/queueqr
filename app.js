@@ -1717,6 +1717,36 @@
 
   // ---------- provider dashboard ----------
   let walkinDraft = null;
+  const DASHBOARD_CLINIC_KEY = 'queueqr:dashboard-clinic';
+
+  function storedDashboardClinicId() {
+    try {
+      const saved = localStorage.getItem(DASHBOARD_CLINIC_KEY);
+      if (saved && getClinic(saved)) return saved;
+    } catch (err) { /* storage may be unavailable */ }
+    return PRIMARY_CLINIC_ID;
+  }
+
+  let dashboardClinicId = storedDashboardClinicId();
+
+  function setDashboardClinicId(id) {
+    if (!getClinic(id)) return;
+    dashboardClinicId = id;
+    try { localStorage.setItem(DASHBOARD_CLINIC_KEY, id); } catch (err) { /* storage may be unavailable */ }
+  }
+
+  // The dashboard can be opened as #/provider?clinic=<id>. A valid id in the
+  // URL wins and is remembered; otherwise the last chosen clinic is restored.
+  function getDashboardClinic() {
+    const requested = parseRoute().query.get('clinic');
+    if (requested && getClinic(requested)) setDashboardClinicId(requested);
+    return getClinic(dashboardClinicId) || getClinic(PRIMARY_CLINIC_ID);
+  }
+
+  function waitingCountFor(clinicId) {
+    const q = getQueue(clinicId);
+    return state.bookings.filter((b) => b.clinicId === clinicId && b.mode === 'queue' && b.status !== 'cancelled' && b.token > q.serving).length;
+  }
 
   function todayLabel() {
     return new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
@@ -1724,7 +1754,7 @@
 
   function renderDashboard() {
     document.title = 'Clinic dashboard — QueueQR';
-    const clinic = getClinic(PRIMARY_CLINIC_ID);
+    const clinic = getDashboardClinic();
     const q = getQueue(clinic.id);
     const queueBookings = state.bookings
       .filter((b) => b.clinicId === clinic.id && b.mode === 'queue')
@@ -1754,7 +1784,11 @@
     return `<div class="dash">
       <aside class="dash-sidebar">
         <a class="dash-brand" href="#/">${brandMark()}<div><strong>QueueQR</strong><span>Clinic workspace</span></div></a>
-        <div class="clinic-switcher"><span class="mini-logo">${esc(clinic.monogram)}</span><div><strong>${esc(clinic.name)}</strong><span>${esc(clinic.area)} · Bengaluru</span></div>${icon('chevron-down')}</div>
+        <button class="clinic-switcher" type="button" data-action="open-clinic-picker" aria-haspopup="dialog" aria-label="Switch clinic. Current: ${esc(clinic.name)}">
+          <span class="mini-logo">${esc(clinic.monogram)}</span>
+          <span><strong>${esc(clinic.name)}</strong><span>${esc(clinic.area)} · Bengaluru</span></span>
+          ${icon('chevron-down')}
+        </button>
         <nav class="dash-nav" aria-label="Clinic dashboard">
           <span class="dash-nav-label">Workspace</span>
           <button type="button" class="active" data-action="scroll-to" data-target="dash-overview">${icon('grid')} Overview</button>
@@ -1772,6 +1806,7 @@
         <div id="dash-overview" class="dash-top">
           <div><span class="eyebrow muted">Clinic dashboard</span><h1>Today at ${esc(clinic.short)}</h1><p>${todayLabel()} · ${esc(clinic.address)} · public listing · demo queue</p></div>
           <div class="dash-top-actions">
+            <button class="btn btn-light dash-switch-btn" type="button" data-action="open-clinic-picker">${icon('building')} Switch clinic</button>
             ${themeToggleHTML()}
             <button class="btn btn-light" type="button" data-action="open-walkin">${icon('plus')} Add walk-in</button>
             <a class="btn btn-primary" href="#/">${icon('user')} Patient view</a>
@@ -1819,7 +1854,7 @@
             </section>
             <section class="settings-panel" id="dash-settings">
               <h2>Queue settings</h2>
-              <div class="setting-row"><div><strong>Average consult</strong><span>Drives the ETA patients see</span></div><div class="stepper"><button type="button" data-action="avg-down" aria-label="Decrease average consult">${icon('minus')}</button><strong>${q.avgMin} min</strong><button type="button" data-action="avg-up" aria-label="Increase average consult">${icon('plus')}</button></div></div>
+              <div class="setting-row"><div><strong>Average consult</strong><span>Drives the ETA patients see</span></div><div class="stepper"><button type="button" data-action="avg-down" data-clinic="${clinic.id}" aria-label="Decrease average consult">${icon('minus')}</button><strong>${q.avgMin} min</strong><button type="button" data-action="avg-up" data-clinic="${clinic.id}" aria-label="Increase average consult">${icon('plus')}</button></div></div>
               <div class="setting-row"><div><strong>Queue status</strong><span>${q.paused ? 'Patients see a paused notice' : 'Patients can join and track'}</span></div><button class="switch" type="button" role="switch" aria-checked="${q.paused}" aria-label="Pause queue" data-action="toggle-pause" data-clinic="${clinic.id}"></button></div>
               <div class="setting-row"><div><strong>Token prefix</strong><span>Shown on every patient token</span></div><span class="pill token-prefix">${clinic.prefix}-</span></div>
               <button class="dash-reset" type="button" data-action="reset-demo">Reset all demo data</button>
@@ -1831,8 +1866,58 @@
     </div>`;
   }
 
+  function openClinicPicker() {
+    const selected = getDashboardClinic();
+    const clinics = [...CLINICS].sort((a, b) => {
+      if (a.id === selected.id) return -1;
+      if (b.id === selected.id) return 1;
+      return a.name.localeCompare(b.name);
+    });
+    const options = clinics.map((c) => {
+      const count = waitingCountFor(c.id);
+      const current = c.id === selected.id;
+      const haystack = [c.name, c.short, c.area, c.type, ...(c.departments || [])].join(' ').toLowerCase();
+      return `<button class="clinic-picker-option${current ? ' is-current' : ''}" type="button" data-action="pick-dashboard-clinic" data-clinic="${esc(c.id)}" data-search="${esc(haystack)}"${current ? ' aria-current="true"' : ''}>
+        <span class="clinic-picker-mark">${esc(c.monogram)}</span>
+        <span class="clinic-picker-copy"><strong>${esc(c.name)}</strong><span>${esc(c.area)} · ${esc(c.type)}</span></span>
+        <span class="clinic-picker-end">${count ? `<span class="clinic-picker-wait">${count} waiting</span>` : ''}${current ? `<span class="clinic-picker-check">${icon('check')}<span class="sr-only">Current clinic</span></span>` : icon('chevron-right')}</span>
+      </button>`;
+    }).join('');
+    $('#modal-root').innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop">
+      <section class="modal clinic-picker-modal" role="dialog" aria-modal="true" aria-labelledby="clinic-picker-title">
+        <div class="modal-head">
+          <div><div class="modal-kicker">Clinic workspace</div><h2 id="clinic-picker-title">Switch hospital or clinic</h2><p>Choose the facility this dashboard manages. Each clinic keeps its own live queue.</p></div>
+          <button class="modal-close" type="button" data-action="close-modal" aria-label="Close clinic picker">${icon('x')}</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="clinic-picker-search">Search clinics</label>
+            <input id="clinic-picker-search" type="search" placeholder="Search by clinic, area or speciality…" autocomplete="off" data-clinic-picker-search>
+          </div>
+          <div class="clinic-picker-list">${options}</div>
+          <p class="clinic-picker-empty" id="clinic-picker-empty" hidden>No clinics match that search.</p>
+        </div>
+      </section>
+    </div>`;
+    document.body.classList.add('modal-open');
+    setTimeout(() => { const input = $('#clinic-picker-search'); if (input) input.focus({ preventScroll: true }); }, 80);
+  }
+
+  function pickDashboardClinic(id) {
+    const clinic = getClinic(id);
+    if (!clinic) return;
+    const changed = clinic.id !== getDashboardClinic().id;
+    closeModal();
+    if (!changed) return;
+    setDashboardClinicId(clinic.id);
+    const target = '#/provider?clinic=' + encodeURIComponent(clinic.id);
+    if (location.hash === target) renderCurrent();
+    else location.hash = target;
+    toast(`Switched dashboard to ${clinic.short}.`);
+  }
+
   function openWalkin() {
-    const clinic = getClinic(PRIMARY_CLINIC_ID);
+    const clinic = getDashboardClinic();
     walkinDraft = { clinicId: clinic.id, serviceId: clinic.services[0].id, doctorId: clinic.doctors[0].id, name: '', phone: '' };
     renderWalkinModal();
   }
@@ -2013,6 +2098,8 @@
   function resetDemo() {
     if (!window.confirm('Reset the prototype? This clears your demo bookings and restores the seed queue.')) return;
     state = defaultState();
+    dashboardClinicId = PRIMARY_CLINIC_ID;
+    try { localStorage.removeItem(DASHBOARD_CLINIC_KEY); } catch (err) { /* storage may be unavailable */ }
     persist();
     closeModal();
     if (location.hash === '#/' || location.hash === '') {
@@ -2232,13 +2319,15 @@
       }
       case 'cancel-booking': cancelBooking(el.dataset.id); break;
       case 'toggle-remind': toggleReminder(el.dataset.id); break;
+      case 'open-clinic-picker': openClinicPicker(); break;
+      case 'pick-dashboard-clinic': pickDashboardClinic(el.dataset.clinic); break;
       case 'advance-demo': advanceDemo(el.dataset.clinic); break;
       case 'call-next': callNextPatient(el.dataset.clinic); break;
       case 'call-token': callSpecificToken(el.dataset.clinic, Number(el.dataset.token)); break;
       case 'no-show': markNoShow(el.dataset.clinic); break;
-      case 'toggle-pause': togglePause(el.dataset.clinic || PRIMARY_CLINIC_ID); break;
-      case 'avg-down': changeAvg(PRIMARY_CLINIC_ID, -1); break;
-      case 'avg-up': changeAvg(PRIMARY_CLINIC_ID, 1); break;
+      case 'toggle-pause': togglePause(el.dataset.clinic || getDashboardClinic().id); break;
+      case 'avg-down': changeAvg(el.dataset.clinic || getDashboardClinic().id, -1); break;
+      case 'avg-up': changeAvg(el.dataset.clinic || getDashboardClinic().id, 1); break;
       case 'open-walkin': openWalkin(); break;
       case 'copy-link': {
         copyText(el.dataset.url || '').then((ok) => toast(ok ? 'Patient link copied to clipboard.' : 'Could not copy the link.'));
@@ -2320,6 +2409,18 @@
 
   document.addEventListener('input', (event) => {
     const t = event.target;
+    if (t.matches('#clinic-picker-search')) {
+      const needle = t.value.trim().toLowerCase();
+      let visible = 0;
+      $$('.clinic-picker-option').forEach((option) => {
+        const show = !needle || option.dataset.search.includes(needle);
+        option.hidden = !show;
+        if (show) visible += 1;
+      });
+      const empty = $('#clinic-picker-empty');
+      if (empty) empty.hidden = visible > 0;
+      return;
+    }
     if (t.matches('#location-search')) {
       const needle = t.value.trim().toLowerCase();
       let visible = 0;
